@@ -104,7 +104,7 @@ const Navbar = () => {
   ];
 
   return (
-    <header className="sticky top-0 left-0 w-full z-50 py-5 px-8 flex justify-between items-center bg-white/10 backdrop-blur-md border-b border-white/20 shadow-lg">
+    <header className="sticky top-0 left-0 w-full z-100 py-5 px-8 flex justify-between items-center bg-white/10 backdrop-blur-md border-b border-white/20 shadow-lg">
       {/* Logo */}
       <div className="text-3xl font-bold text-purple-300 drop-shadow-md">
         Ishan Rastogi

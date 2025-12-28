@@ -32,6 +32,7 @@ const SkillsClient = ({ skills }) => {
 
           {/* SKILL GRID */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {console.log(skills)}
             {skills.categories?.map((skill) => (
               <SkillCard
                 key={skill.category}

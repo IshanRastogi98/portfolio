@@ -13,7 +13,7 @@ export default async function SkillsPage() {
         </p>
       </header>
 
-      <SkillsForm skillsFetched={skills.categories} />
+      <SkillsForm skillsFetched={skills} />
     </section>
   );
 }

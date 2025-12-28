@@ -73,7 +73,10 @@ const page = () => {
       <div className="pointer-events-none absolute top-10 right-8 w-48 h-48 md:w-72 md:h-72 rounded-full bg-gradient-to-br from-sky-600/25 to-blue-400/18 blur-2xl opacity-60"></div>
       <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-10 w-72 h-72 md:w-96 md:h-96 rounded-full bg-pink-600/18 blur-2xl opacity-50"></div>
 
-      <section className="w-full relative min-h-screen grid grid-cols-1 md:grid-cols-2 gap-6 px-6 md:px-12 py-12 items-center">
+      <section
+        id="hero"
+        className="w-full relative min-h-screen grid grid-cols-1 md:grid-cols-2 gap-6 px-6 md:px-12 py-12 items-center"
+      >
         {/* ========== LEFT: Text content ========== */}
         <div className="z-20 flex flex-col gap-4 md:gap-6 px-2 md:px-8">
           <div className="flex items-center gap-3 text-sm md:text-base text-gray-300 font-light -mb-3">
@@ -196,7 +199,6 @@ const page = () => {
 
       {/* Final CTAs */}
       <section
-        id="hero"
         className="
     relative 
     min-h-[calc(100vh-80px)]
