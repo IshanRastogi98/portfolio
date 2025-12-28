@@ -1,0 +1,15 @@
+import React from "react";
+import { getSkills } from "@/firestore/skills";
+import SkillsClient from "./SkillsClient";
+
+const SkillsPage = async () => {
+  const skillsData = await getSkills();
+
+  // The 'skills' collection in firestore is expected to have a single document
+  // with an 'id' of 'categories'. If this is not found, the getSkills
+  // function will throw an error, which will be caught by the error.jsx boundary.
+
+  return <SkillsClient skills={skillsData} />;
+};
+
+export default SkillsPage;

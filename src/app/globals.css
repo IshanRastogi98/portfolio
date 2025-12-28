@@ -1,13 +1,16 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --muted: #f1f5f9;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -16,6 +19,7 @@
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    --muted: #1e293b;
   }
 }
 
@@ -23,4 +27,64 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: .5;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* -----------------------------------------
+   MARQUEE WRAPPER (OUTER CONTAINER)
+----------------------------------------- */
+
+.marquee-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* -----------------------------------------
+   MARQUEE TRACK (MOVING BELT)
+----------------------------------------- */
+
+.marquee {
+  display: flex;
+  width: max-content; /* IMPORTANT for smooth looping */
+  animation: marquee-scroll 30s linear infinite;
+}
+
+/* -----------------------------------------
+   PAUSE ON HOVER (TradingView style)
+----------------------------------------- */
+
+.marquee-wrapper:hover .marquee {
+  animation-play-state: paused;
+}
+
+/* -----------------------------------------
+   KEYFRAMES (THE MAGIC)
+----------------------------------------- */
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0%);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* -----------------------------------------
+   OPTIONAL PERFORMANCE BOOST
+----------------------------------------- */
+
+.marquee {
+  will-change: transform;
 }
