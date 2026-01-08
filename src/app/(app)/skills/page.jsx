@@ -1,5 +1,5 @@
 import React from "react";
-import { getSkills } from "@/firestore/skills";
+import { getSkills } from "@/lib/firestore/skills";
 import SkillsClient from "./SkillsClient";
 
 const SkillsPage = async () => {

@@ -1,5 +1,4 @@
-import { getProjects } from "@/firestore/projects";
-import React from "react";
+import { getProjects } from "@/lib/firestore/projects";
 import ProjectsClient from "./ProjectsClient";
 
 const page = async () => {

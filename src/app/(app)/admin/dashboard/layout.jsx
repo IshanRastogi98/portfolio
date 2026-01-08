@@ -1,50 +1,73 @@
 "use client";
 
-import { AdminGuard } from "@/components/guards/AdminGuard";
-import Sidebar from "@/components/Sidebar";
-import Topbar from "@/components/Topbar";
-import { SidebarProvider } from "@/contexts/SidebarContext";
+import { useAuth } from "@/contexts/AuthProvider";
+import { useRouter } from "next/navigation";
+import { useEffect, useMemo } from "react";
 
-export default function AdminLayout({ children }) {
-  return (
-    <AdminGuard>
-      <SidebarProvider>
-        <div
-          className="
-            min-h-screen
-            bg-gradient-to-br
-            from-zinc-100 via-white to-zinc-100
-            dark:from-zinc-950 dark:via-zinc-900 dark:to-zinc-950
-            text-zinc-900 dark:text-zinc-100
-          "
-        >
-          <div className="absolute w-72 h-72 bg-purple-700/25 blur-3xl rounded-full -top-10 -left-10"></div>
-          <div className="absolute w-72 h-72 bg-blue-700/25 blur-3xl rounded-full bottom-10 right-10"></div>
+export default function DashboardLayout({ children }) {
+  const { user, loading } = useAuth();
+  const router = useRouter();
 
-          <div className="flex h-screen overflow-hidden backdrop-blur-lg">
-            {/* Sidebar */}
-            <Sidebar />
+  /**
+   * Compute auth state once per render
+   * This prevents duplicated logic and accidental redirects
+   */
+  const authState = useMemo(() => {
+    if (loading) return "loading";
 
-            {/* Main area */}
-            <div className="flex flex-col flex-1 overflow-x-hidden">
-              <Topbar />
+    if (!user) return "unauthenticated";
 
-              {/* Page content */}
-              <main
-                id="main-content"
-                className="
-                  flex-1
-                  overflow-y-auto
-                  px-4 md:px-8 py-10
-                  focus:outline-none
-                "
-              >
-                {children}
-              </main>
-            </div>
-          </div>
+    if (!user.emailVerified) return "unverified";
+
+    if (user.role === "admin" || user.role === "master") {
+      return "authorized";
+    }
+
+    return "unauthorized";
+  }, [user, loading]);
+
+  useEffect(() => {
+    if (authState === "loading") return;
+
+    switch (authState) {
+      case "unauthenticated":
+        router.replace("/auth");
+        break;
+
+      case "unverified":
+        router.replace("/auth"); // or "/verify-email" if you have one
+        break;
+
+      case "unauthorized":
+        router.replace("/"); //not admin
+        break;
+
+      case "authorized":
+        // ✅ allowed, do nothing
+        break;
+
+      default:
+        router.replace("/auth");
+    }
+  }, [authState, router]);
+
+  /* ---------------- LOADING UI ---------------- */
+  if (authState === "loading") {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-50">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto mb-4" />
+          <p className="text-gray-600">Checking authentication…</p>
         </div>
-      </SidebarProvider>
-    </AdminGuard>
-  );
+      </div>
+    );
+  }
+
+  /* ---------------- BLOCK RENDER UNTIL AUTHORIZED ---------------- */
+  if (authState !== "authorized") {
+    // Prevent UI flash while redirecting
+    return null;
+  }
+
+  return <>{children}</>;
 }

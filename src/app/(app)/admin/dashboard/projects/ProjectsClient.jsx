@@ -6,13 +6,9 @@ import ProjectCard from "./ProjectCard";
 import ProjectDialog from "./ProjectDialog";
 import { primaryBtn } from "@/configs/uiTokens";
 import { AnimatePresence } from "framer-motion";
-import ConfirmDeleteDialog from "../ConfirmDeleteDialog";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { projectIdValidationSchema } from "@/schemas/projectSchema";
-import { deleteProject } from "@/firestore/write/projects";
 import GenericConfirmDialog from "../ConfirmDeleteDialog";
 import { toast } from "sonner";
+import { deleteProject } from "@/lib/firestore/write/projects";
 
 export default function ProjectsClient({ projectsFetched }) {
   const [projects, setProjects] = useState(projectsFetched);

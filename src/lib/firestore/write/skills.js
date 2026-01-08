@@ -1,5 +1,5 @@
 import { doc, updateDoc, serverTimestamp } from "firebase/firestore";
-import { db } from "@/firestore/firestore";
+import { db } from "@/lib/firestore/firestore";
 import { SkillsSchema } from "@/schemas/skillsSchema";
 
 export async function updateSkills(categories) {
@@ -15,8 +15,9 @@ export async function updateSkills(categories) {
 
     const ref = doc(db, "portfolio", "skills");
     // means portfolio/skills
-    await updateDoc(ref, {
+    const data = {
         ...parsed.data,
         updated_at: serverTimestamp(),
-    });
+    };
+    const resp = await updateDoc(ref, data);
 }

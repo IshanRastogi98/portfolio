@@ -1,6 +1,6 @@
 import React from "react";
 import ContactClient from "./ContactClient";
-import { getProfile } from "@/firestore/profile";
+import { getProfile } from "@/lib/firestore/profile";
 
 const ContactPage = async () => {
   const profile = await getProfile();

@@ -1,4 +1,4 @@
-import { getProjects } from "@/firestore/projects";
+import { getProjects } from "@/lib/firestore/projects";
 import ProjectsClient from "./ProjectsClient";
 
 export default async function ProjectsPage() {

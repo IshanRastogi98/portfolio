@@ -1,4 +1,4 @@
-import { getProfile } from "@/firestore/profile";
+import { getProfile } from "@/lib/firestore/profile";
 import ProfileForm from "./ProfileForm";
 
 export default async function ProfilePage() {

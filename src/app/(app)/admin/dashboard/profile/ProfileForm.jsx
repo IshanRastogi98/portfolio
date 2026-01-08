@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, useFieldArray, useWatch, Controller } from "react-hook-form";
 import { ProfileSchema } from "@/schemas/profileSchema";
-import { updateProfile } from "@/firestore/write/profile";
+import { updateProfile } from "@/lib/firestore/write/profile";
 import { genericBtn } from "@/configs/uiTokens";
 import { cn } from "@/lib/utils";
 import { Github, Instagram, Linkedin, Plus, Trash2 } from "lucide-react";
@@ -17,33 +17,20 @@ export default function ProfileForm({ profileFetched }) {
     control,
     register,
     handleSubmit,
-    reset,
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(ProfileSchema),
-    defaultValues: {
-      insta_url: "",
-      linked_in: "",
-      git_hub: "",
-      additional_links: [],
-      about_short: "",
-      about_generated_md: "",
+    // Use `values` instead of `defaultValues` to reset the form when `profileFetched` changes.
+    // This ensures the form's dirty state is correctly calculated against the new data.
+    values: {
+      insta_url: profileFetched?.insta_url ?? "",
+      linked_in: profileFetched?.linked_in ?? "",
+      git_hub: profileFetched?.git_hub ?? "",
+      additional_links: profileFetched?.additional_links ?? [],
+      about_short: profileFetched?.about_short ?? "",
+      about_generated_md: profileFetched?.about_generated_md ?? "",
     },
   });
-
-  /* ---------- sync fetched data ---------- */
-  useEffect(() => {
-    if (!profileFetched) return;
-
-    reset({
-      insta_url: profileFetched.insta_url ?? "",
-      linked_in: profileFetched.linked_in ?? "",
-      git_hub: profileFetched.git_hub ?? "",
-      additional_links: profileFetched.additional_links ?? [],
-      about_short: profileFetched.about_short ?? "",
-      about_generated_md: profileFetched.about_generated_md ?? "",
-    });
-  }, [profileFetched, reset]);
 
   /* ---------- additional links ---------- */
   const { fields, append, remove } = useFieldArray({
@@ -59,7 +46,7 @@ export default function ProfileForm({ profileFetched }) {
   const onSubmit = async (data) => {
     try {
       const response = await updateProfile(data);
-      // toast.success("Profile updated successfully");
+      toast.success("Profile updated successfully");
     } catch (error) {
       toast.error(error?.message || "Failed to update profile");
     }

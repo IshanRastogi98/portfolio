@@ -5,10 +5,23 @@ import { useAuth } from "@/contexts/AuthProvider";
 import { useSidebar } from "@/contexts/SidebarContext";
 import { cardRadius, genericBtn, glass } from "@/configs/uiTokens";
 import { cn } from "@/lib/utils";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
+
 
 export default function Topbar() {
   const { logout } = useAuth();
   const { toggleSidebar } = useSidebar();
+  const router = useRouter();
+  const handleLogout = async () => {
+    try {
+      await logout();
+      toast.success("Logged out successfully");
+      router.replace("/");
+    } catch (err) {
+      toast.error("Failed to log out");
+    }
+  };
 
   return (
     <header
@@ -35,7 +48,7 @@ export default function Topbar() {
         </div>
 
         <button
-          onClick={logout}
+          onClick={handleLogout}
           className={cn(
             genericBtn,
             "hover:text-red-500 dark:hover:text-red-600"

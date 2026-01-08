@@ -1,4 +1,4 @@
-import { getSkills } from "@/firestore/skills";
+import { getSkills } from "@/lib/firestore/skills";
 import SkillsForm from "./SkillsForm";
 
 export default async function SkillsPage() {

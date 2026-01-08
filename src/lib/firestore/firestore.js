@@ -1,14 +1,19 @@
 import { getFirestore } from "firebase/firestore"
 import { initializeApp, getApps } from "firebase/app"
-import { firebaseConfig } from "@/firebase/firebase"
+
 
 const app = getApps().length === 0
-  ? initializeApp(firebaseConfig)
+  ? initializeApp(firebaseConfigs)
   : getApps()[0]
 
 export const db = getFirestore(app)
-import { Timestamp } from "firebase/firestore";
 
+
+
+
+// utility only
+import { Timestamp } from "firebase/firestore";
+import { firebaseConfigs } from "@/configs/firebaseConfigs";
 export function serializeFirestoreDoc(value) {
   if (value instanceof Timestamp) {
     return value.toMillis(); // or .toDate().toISOString()
@@ -29,4 +34,3 @@ export function serializeFirestoreDoc(value) {
 
   return value;
 }
-

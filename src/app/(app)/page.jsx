@@ -2,7 +2,15 @@
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import Link from "next/link";
 import Navbar from "../../components/Navbar";
-import { handleBoxTilt, resetTilt } from "@/helpers/cardTiltHandler";
+import {
+  canUseTilt,
+  handleBoxParallaxTilt,
+  handleBoxTilt,
+  handleMobilePressIn,
+  handleMobilePressOut,
+  resetParallaxTilt,
+  resetTilt,
+} from "@/helpers/cardTiltHandler";
 import Footer from "../../components/Footer";
 import React, {
   useEffect,
@@ -20,7 +28,7 @@ import {
   SiJavascript,
   SiTailwindcss,
 } from "react-icons/si";
-import { getProfile } from "@/firestore/profile";
+import { getProfile } from "@/lib/firestore/profile";
 
 const page = () => {
   const [profile, setProfile] = useState(null);
@@ -209,103 +217,115 @@ const page = () => {
   "
         style={{ backgroundImage: "url('/hero-bg.webp')" }}
       >
-        {/* Background Blur */}
-        <div className="absolute inset-0 bg-white/10 backdrop-blur-lg"></div>
+        {/* Soft atmospheric overlay */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/40 backdrop-blur-sm" />
 
-        {/* Responsive Glow Blobs */}
-        <div className="absolute w-48 h-48 sm:w-60 sm:h-60 md:w-80 md:h-80 bg-blue-700/60 blur-3xl rounded-full bottom-5 right-5"></div>
+        {/* Subtle ambient glow (reduced intensity) */}
+        <div className="absolute w-56 h-56 md:w-80 md:h-80 bg-indigo-600/30 blur-[120px] rounded-full bottom-8 right-8" />
+        <div className="absolute w-48 h-48 bg-purple-600/20 blur-[100px] rounded-full top-12 left-12" />
 
-        {/* Responsive GLASS PANEL */}
+        {/* Glass CTA Card */}
         <div
           ref={boxRef}
-          onMouseMove={(e) => handleBoxTilt(e, boxRef)}
-          onMouseLeave={(e) => resetTilt(boxRef)}
+          onMouseMove={(e) =>
+            canUseTilt() && handleBoxParallaxTilt(e, boxRef, 0.6, 6)
+          }
+          onMouseLeave={() => canUseTilt() && resetParallaxTilt(boxRef)}
+          onTouchStart={() => !canUseTilt() && handleMobilePressIn(boxRef)}
+          onTouchEnd={() => !canUseTilt() && handleMobilePressOut(boxRef)}
+          onTouchCancel={() => !canUseTilt() && handleMobilePressOut(boxRef)}
+          style={{
+            perspective: "1400px",
+            transformStyle: "preserve-3d",
+          }}
           className="
-          transition-transform duration-200 ease-out will-change-transform
       relative z-10 
-      p-6 sm:p-8 md:p-10 
-      max-w-xl sm:max-w-2xl md:max-w-3xl 
-      w-full 
-      rounded-2xl sm:rounded-3xl 
-      bg-white/10 backdrop-blur-xl 
-      border border-white/20 shadow-2xl
+      w-full max-w-xl sm:max-w-2xl md:max-w-3xl
+      p-7 sm:p-10 md:p-12
+      rounded-3xl
+      bg-white/10 backdrop-blur-2xl
+      border border-white/20
+      shadow-[0_30px_80px_rgba(0,0,0,0.45)]
+      transition-transform duration-200 ease-out
     "
         >
-          {/* Responsive Heading */}
+          {/* Inner highlight */}
+          <div className="absolute inset-0 rounded-3xl ring-1 ring-white/10 pointer-events-none" />
+
+          {/* Heading */}
           <h1
+            data-depth="14"
             className="
-        text-3xl sm:text-4xl md:text-6xl 
-        font-extrabold tracking-wide mb-4 sm:mb-6 
-        text-purple-200 drop-shadow-lg
+        text-3xl sm:text-4xl md:text-6xl
+        font-extrabold tracking-tight
+        mb-4 sm:mb-6
+        text-transparent bg-clip-text
+        bg-gradient-to-br from-purple-300 via-indigo-300 to-purple-600
+        drop-shadow
       "
           >
-            Let's Connect
+            Let’s Connect
           </h1>
 
-          {/* Responsive Subtext */}
+          {/* Subtext */}
           <p
+            data-depth="9"
             className="
-        text-lg sm:text-xl md:text-2xl 
-        text-gray-200 mb-6 sm:mb-10 
-        leading-relaxed drop-shadow
+        text-base sm:text-lg md:text-xl
+        text-slate-200/90
+        mb-8 sm:mb-12
+        leading-relaxed
       "
           >
-            I'd be glad to hear from{" "}
-            <span className="text-purple-300 font-semibold">YOU</span>
+            I’d be glad to hear from{" "}
+            <span className="text-purple-300 font-semibold">you</span>
           </p>
 
-          {/* RESPONSIVE CTA BUTTONS */}
-          <div className="flex flex-col sm:flex-row gap-4 sm:gap-5 justify-center items-center">
-            {/* LinkedIn */}
+          {/* CTA Buttons */}
+          <div
+            data-depth="18"
+            style={{ transformStyle: "preserve-3d" }}
+            className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center"
+          >
+            {/* Primary CTA – LinkedIn */}
             <Link
-              href={
-                profile?.linked_in ? profile.linked_in : "https://linkedin.com"
-              }
+              href={profile?.linked_in || "https://linkedin.com"}
               className="
-          group flex items-center gap-2 
-          bg-blue-600 
-          text-white font-semibold py-3 px-6 sm:px-8 
-          rounded-full text-lg sm:text-xl shadow-lg
-          transition-all duration-500 transform hover:scale-105
-          hover:bg-white/20 hover:backdrop-blur-xl hover:border hover:border-white/30
-          hover:saturate-200 hover:shadow-blue-500/40
+          group inline-flex items-center gap-3
+          px-7 py-4 sm:px-9
+          rounded-full
+          bg-gradient-to-r from-blue-500 to-indigo-500
+          text-white font-semibold
+          shadow-[0_10px_30px_rgba(59,130,246,0.35)]
+          transition-all duration-300 ease-out
+          hover:shadow-[0_15px_45px_rgba(59,130,246,0.55)]
+          hover:-translate-y-0.5
         "
             >
-              View My Profile
-              <span
-                className="
-            text-2xl sm:text-3xl 
-            transition-all duration-500 
-            group-hover:text-blue-700 group-hover:bg-white 
-            p-1 rounded
-          "
-              >
+              View Profile
+              <span className="text-2xl transition-transform duration-300 group-hover:scale-110">
                 <FaLinkedin />
               </span>
             </Link>
 
-            {/* GitHub */}
+            {/* Secondary CTA – GitHub */}
             <Link
-              href={profile?.git_hub ? profile.git_hub : "https://github.com"}
+              href={profile?.git_hub || "https://github.com"}
               className="
-          group flex items-center gap-3 
-          bg-purple-600 
-          text-white font-semibold py-3 px-6 sm:py-3 sm:px-8 
-          rounded-full text-lg sm:text-xl shadow-lg
-          transition-all duration-500 transform hover:scale-105
-          hover:bg-white/20 hover:backdrop-blur-xl hover:border hover:border-white/30
-          hover:saturate-200 hover:shadow-purple-500/40
+          group inline-flex items-center gap-3
+          px-7 py-3.5 sm:px-9
+          rounded-full
+          bg-white/10 backdrop-blur-md
+          border border-white/25
+          text-white font-semibold
+          shadow-[0_10px_30px_rgba(0,0,0,0.35)]
+          transition-all duration-300 ease-out
+          hover:bg-white/20
+          hover:-translate-y-0.5
         "
             >
-              View My Work
-              <span
-                className="
-            text-2xl sm:text-3xl 
-            transition-all duration-500 
-            group-hover:text-gray-700 group-hover:bg-white 
-            p-1 rounded-full
-          "
-              >
+              View Work
+              <span className="text-2xl transition-transform duration-300 group-hover:scale-110">
                 <FaGithub />
               </span>
             </Link>

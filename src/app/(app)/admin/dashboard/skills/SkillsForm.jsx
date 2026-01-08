@@ -9,7 +9,7 @@ import CategoryBlock from "./CategoryBlock";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import Loader from "@/components/Loader";
-import { updateSkills } from "@/firestore/write/skills";
+import { updateSkills } from "@/lib/firestore/write/skills";
 import { useEffect } from "react";
 
 export default function SkillsForm({ skillsFetched }) {

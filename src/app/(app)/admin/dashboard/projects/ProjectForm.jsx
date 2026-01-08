@@ -1,4 +1,4 @@
-import { updateProject } from "@/firestore/write/projects";
+import { updateProject } from "@/lib/firestore/write/projects";
 import { ProjectSchema } from "@/schemas/projectSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import React, { useState } from "react";

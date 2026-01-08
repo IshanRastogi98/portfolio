@@ -1,5 +1,5 @@
 import { doc, updateDoc, serverTimestamp } from "firebase/firestore";
-import { db } from "@/firestore/firestore";
+import { db } from "@/lib/firestore/firestore";
 import { ProfileSchema } from "@/schemas/profileSchema";
 
 export async function updateProfile(rawData) {

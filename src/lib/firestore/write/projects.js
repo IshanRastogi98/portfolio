@@ -6,7 +6,7 @@ import {
     serverTimestamp,
     updateDoc,
 } from "firebase/firestore"
-import { db } from "@/firestore/firestore"
+import { db } from "@/lib/firestore/firestore"
 import { projectIdValidationSchema, ProjectSchema } from "@/schemas/projectSchema"
 
 
