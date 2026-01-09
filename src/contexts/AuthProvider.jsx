@@ -249,7 +249,7 @@ export function AuthProvider({ children }) {
         isAdmin: user?.role === "admin" ?? false,
         isMaster: user?.role === "master" ?? false,
         getToken: async () => {
-          if (!user) return;
+          if (!user) return null;
           const token = await auth.currentUser.getIdToken(true);
           return token;
         },

@@ -29,6 +29,11 @@ import {
   SiTailwindcss,
 } from "react-icons/si";
 import { getProfile } from "@/lib/firestore/profile";
+import WhatIDoSection from "@/components/landing-page/WhatIDoSection";
+import FeaturedProjectsSection from "@/components/landing-page/FeaturedProjectsSection";
+import SkillsGridSection from "@/components/landing-page/SkillsGridSection";
+import JourneySection from "@/components/landing-page/JourneySection";
+import PhilosophySection from "@/components/landing-page/PhilosophySection";
 
 const page = () => {
   const [profile, setProfile] = useState(null);
@@ -169,6 +174,8 @@ const page = () => {
         </div>
       </section>
 
+
+
       {/* ====== SKILLS MARQUEE ====== */}
       <div className="relative marquee-wrapper overflow-hidden w-full my-12">
         <div className="marquee flex gap-6">
@@ -193,7 +200,7 @@ const page = () => {
       </div>
 
       {/* colour transition layer */}
-      <div className="relative w-full pointer-events-none h-4">
+      {/* <div className="relative w-full pointer-events-none h-4">
         <div
           className="z-50 backdrop-blur-sm
       absolute inset-x-0 -top-1 h-10
@@ -203,7 +210,14 @@ const page = () => {
       to-transparent
     "
         />
-      </div>
+      </div> */}
+
+
+      <WhatIDoSection />
+      <FeaturedProjectsSection />
+      <SkillsGridSection />
+      <JourneySection />
+      <PhilosophySection />
 
       {/* Final CTAs */}
       <section
