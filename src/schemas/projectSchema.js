@@ -2,27 +2,47 @@ import { z } from "zod"
 export const projectIdValidationSchema = z.string().min(1, "Invalid Project Id")
 
 export const ProjectSchema = z.object({
-    title: z.string().min(1, "Title is required"),
+    slug: z
+        .string()
+        .regex(/^[a-z0-9-]+$/, "Slug must be URL-safe"),
+
+    title: z.string().min(1),
 
     short_description: z
         .string()
-        .max(50, "Short description max 50 characters"),
+        .min(30)
+        .max(120),
 
     description: z
         .string()
-        .max(300, "Description max 300 characters"),
+        .min(100)
+        .max(2000),
 
     technologies: z
         .array(z.string())
-        .min(1, "At least one technology is required"),
+        .min(1),
 
-    tags: z.array(z.string()),
+    tags: z.array(z.string()).default([]),
 
-    git_repo: z.string().url("Invalid GitHub repo URL"),
+    cover_image: z.url(),
 
-    live_demo: z.string().url().nullable(),
+    gallery: z.array(z.url()).default([]),
+
+    git_repo: z.url(),
+
+    live_demo: z.url().nullable(),
+
+    featured: z.boolean().default(false),
+
+    featured_order: z.number().int().nullable(),
 
     color: z
         .string()
-        .regex(/^#[0-9A-Fa-f]{6}$/, "Invalid hex colour"),
+        .regex(/^#[0-9A-Fa-f]{6}$/)
+        .nullable(),
+
+    status: z.enum(["draft", "published"]),
+
+    createdAt: z.number(),
+    updatedAt: z.number(),
 })

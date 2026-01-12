@@ -35,7 +35,7 @@ const JourneySection = () => {
       <div className="max-w-3xl mx-auto text-center mb-20">
         <h2
           className="
-            text-3xl sm:text-4xl md:text-5xl
+            text-3xl sm:text-4xl md:text-5xl leading-16
             font-extrabold tracking-tight
             text-transparent bg-clip-text
             bg-gradient-to-r from-purple-300 via-indigo-300 to-purple-500

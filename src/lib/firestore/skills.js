@@ -8,6 +8,5 @@ export async function getSkills() {
     if (!snap.exists()) {
         throw new Error("Skills document missing")
     }
-    
     return serializeFirestoreDoc(snap.data())
 }

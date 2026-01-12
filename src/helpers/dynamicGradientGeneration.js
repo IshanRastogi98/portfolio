@@ -38,3 +38,21 @@ export function generateSoftGradient(hexIn) {
     ${rgbToRgba(dark, 0.35)}
   )`;
 }
+
+export const getContrastColor = (hexColor) => {
+    if (!hexColor) return "#ffffff"; // Default fallback
+
+    // Remove hash if present
+    const hex = hexColor.replace("#", "");
+
+    // Convert to RGB
+    const r = parseInt(hex.substr(0, 2), 16);
+    const g = parseInt(hex.substr(2, 2), 16);
+    const b = parseInt(hex.substr(4, 2), 16);
+
+    // Calculate YIQ (perceived brightness)
+    const yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
+
+    // Return Black for light backgrounds, White for dark backgrounds
+    return yiq >= 128 ? "#000000" : "#ffffff";
+};

@@ -174,8 +174,6 @@ const page = () => {
         </div>
       </section>
 
-
-
       {/* ====== SKILLS MARQUEE ====== */}
       <div className="relative marquee-wrapper overflow-hidden w-full my-12">
         <div className="marquee flex gap-6">
@@ -211,7 +209,6 @@ const page = () => {
     "
         />
       </div> */}
-
 
       <WhatIDoSection />
       <FeaturedProjectsSection />
