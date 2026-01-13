@@ -5,38 +5,39 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/**
- * Reveals children of a container with stagger on scroll
- *
- * @param {React.RefObject} containerRef - ref to parent container
- * @param {Object} options - optional config
- */
 export const useRevealChildren = (containerRef, options = {}) => {
     useEffect(() => {
         if (!containerRef.current) return;
 
         const ctx = gsap.context(() => {
-            gsap.fromTo(
-                containerRef.current.children,
-                {
-                    opacity: 0,
-                    y: options.fromY ?? 30,
+            const items = gsap.utils.toArray(containerRef.current.children);
+            if (!items.length) return;
+
+            gsap.set(items, {
+                opacity: 0,
+                y: options.fromY ?? 40,
+                scale: options.fromScale ?? 0.94,
+            });
+
+            ScrollTrigger.create({
+                trigger: containerRef.current,
+                start: options.start ?? "top 70%",
+                once: options.once ?? true,
+
+                onEnter: () => {
+                    gsap.to(items, {
+                        opacity: 1,
+                        y: 0,
+                        scale: 1,
+                        duration: options.duration ?? 0.9,
+                        stagger: options.stagger ?? 0.12,
+                        ease: options.ease ?? "back.out(1.6)",
+                        overwrite: "auto",
+                    });
                 },
-                {
-                    opacity: 1,
-                    y: 0,
-                    duration: options.duration ?? 0.8,
-                    stagger: options.stagger ?? 0.12,
-                    ease: options.ease ?? "power3.out",
-                    scrollTrigger: {
-                        trigger: containerRef.current,
-                        start: options.start ?? "top 85%",
-                        once: true,
-                    },
-                }
-            );
+            });
         }, containerRef);
 
         return () => ctx.revert();
-    }, [containerRef, options]);
+    }, [containerRef]); // ✅ FIXED
 };

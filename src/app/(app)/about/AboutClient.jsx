@@ -1,190 +1,188 @@
 "use client";
-import { useEffect, useState } from "react";
-import Navbar from "@/components/Navbar";
-import { DotLottieReact } from "@lottiefiles/dotlottie-react";
-import { FaReact, FaNodeJs, FaPython } from "react-icons/fa";
-import {
-  SiMongodb,
-  SiExpress,
-  SiNextdotjs,
-  SiJavascript,
-  SiTailwindcss,
-} from "react-icons/si";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
+
+import AboutHero from "@/components/about/AboutHero";
+import IdentityLinks from "@/components/about/IdentityLinks";
+import AboutStory from "@/components/about/AboutStory";
+import ExperienceTimeline from "@/components/about/ExperienceTimeline";
+import TechFootprint from "@/components/about/TechFootprint";
+
 import Footer from "@/components/Footer";
-// import Footer from "@/components/Footer";
-// import Footer from "@/components/Footer";
+import Navbar from "@/components/Navbar";
+import { useEffect, useState } from "react";
+import JourneySection from "@/components/landing-page/JourneySection";
+import LeetCodeSection from "@/components/landing-page/LeetCodeSection";
 
-const AboutMeClient = ({ data }) => {
-  const dpUrl = "/display-picture.webp";
-  const [dpLoaded, setDpLoaded] = useState(false);
-  const [profile] = useState(data);
-  const [markdown, setMarkdown] = useState(data.about_generated_md);
+const AboutClient = ({ data: profileData }) => {
+  const [profile, setProfile] = useState(profileData ?? null);
+  const [loading, setLoading] = useState(false);
 
-  // ------- SKILL LIST ARRAY (TradingView-style Marquee) -------
+  const extractUsername = (url) => {
+    try {
+      return url.split("leetcode.com/")[1].replace("/", "");
+    } catch {
+      return null;
+    }
+  };
+  const leetcodeLink = profile?.additional_links?.find(
+    (l) => l.platform.toLowerCase() === "leetcode"
+  );
+  const username = leetcodeLink
+    ? extractUsername(leetcodeLink.url)
+    : "ishan_rastogi__";
 
-  const marqueeSkills = [
-    { icon: <FaReact />, label: "React" },
-    { icon: <SiNextdotjs />, label: "Next.js" },
-    { icon: <SiJavascript />, label: "JavaScript" },
-    { icon: <SiTailwindcss />, label: "TailwindCSS" },
-    { icon: <FaNodeJs />, label: "Node.js" },
-    { icon: <SiExpress />, label: "Express" },
-    { icon: <SiMongodb />, label: "MongoDB" },
-    { icon: <FaPython />, label: "Python" },
-  ];
+  // const fetchProfile = async () => {
+  //   try {
+  //     const data = await getProfile();
+  //     setProfile(data);
+  //   } catch (e) {
+  //     console.error(e);
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
 
-  // pre-load DP to fade in nicely
-  useEffect(() => {
-    const img = new Image();
-    img.src = dpUrl;
-    img.onload = () => setDpLoaded(true);
-  }, [dpUrl]);
+  // useEffect(() => {
+  //   fetchProfile();
+  // }, []);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#0b0f15] flex items-center justify-center text-white">
+        Loading…
+      </div>
+    );
+  }
 
   return (
-    <div className="min-h-screen relative bg-[#0b0f15] text-white">
+    <div className="relative min-h-screen bg-[#0b0f15] text-white overflow-clip">
       <Navbar />
 
       {/* ===== Ambient background blobs ===== */}
-      <div className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-gradient-to-br from-purple-700/30 to-indigo-600/20 blur-3xl" />
-      <div className="pointer-events-none absolute top-32 right-12 w-72 h-72 rounded-full bg-gradient-to-br from-sky-600/25 to-blue-400/18 blur-3xl" />
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-1/4 left-10 w-2 h-2 bg-purple-400 rounded-full blur-[2px] opacity-40 animate-pulse" />
+        <div className="absolute bottom-1/3 right-20 w-3 h-3 bg-indigo-400 rounded-full blur-[2px] opacity-30 animate-bounce" />
+      </div>
+      {/* atmospheric blobs */}
+      <div className="pointer-events-none absolute -top-32 -left-32 w-96 h-96 rounded-full bg-purple-700/25 blur-3xl" />
+      <div className="pointer-events-none absolute top-20 right-10 w-80 h-80 rounded-full bg-blue-600/20 blur-3xl" />
 
-      {/* ================================================= */}
-      {/* ABOUT CARD (single responsibility: about data) */}
-      {/* ================================================= */}
-      <section className="relative z-10 max-w-5xl mx-auto px-6 pt-24">
-        <div
-          className="
-      rounded-[28px]
-      bg-gradient-to-br from-white/12 via-white/6 to-white/3
-      backdrop-blur-md
-      border border-white/20
-      shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]
-      shadow-[0_8px_40px_rgba(0,0,0,0.35)]
-      px-6 md:px-10 py-10
-    "
-        >
-          {/* ===== IMAGE WITH BLOB ===== */}
-          <div className="relative flex justify-center">
-            <div className="scale-70 relative w-[220px] h-[220px] md:w-[360px] md:h-[360px] lg:w-[460px] lg:h-[460px]">
-              {/* soft background blob */}
-              <div className="absolute inset-0 rounded-full bg-gradient-to-br from-purple-700/35 to-fuchsia-500/20 blur-3xl -z-20" />
+      {/* ===== HERO ===== */}
+      <AboutHero profile={profile} />
 
-              <div className="absolute inset-0 flex justify-center items-center">
-                <DotLottieReact
-                  src="https://lottie.host/babdc2a2-4b03-4aa3-bb5d-176b744ec355/alpgV6bgyd.lottie"
-                  loop
-                  autoplay
-                  className="w-full h-full"
-                />
-              </div>
+      {/* ===== EXPERIENCE ===== */}
+      {/* <ExperienceTimeline experience={profile.experience ?? MOCK_EXPERIENCE} /> */}
+      <JourneySection
+        id="main-content"
+        experienceData={profile?.experience ?? MOCK_EXPERIENCE}
+      />
 
-              <img
-                src={dpUrl}
-                alt="Ishan Rastogi"
-                className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2
-            rounded-full object-cover
-            w-[110px] h-[110px] md:w-[170px] md:h-[170px] lg:w-64 lg:h-64
-            ring-4 ring-white/20
-            shadow-[0_10px_40px_rgba(0,0,0,0.45)]
-            transition-transform duration-500 hover:scale-105
-            ${dpLoaded ? "opacity-100 scale-100" : "opacity-0 scale-95"}`}
-                style={{ backdropFilter: "blur(4px)" }}
-                loading="eager"
-              />
-            </div>
-          </div>
+      {/* ===== LEETCODE ===== */}
+      {/* <LeetCodeSection username={username} /> */}
 
-          {/* Divider */}
-          <div className="mt-2 md:mt-6 h-px w-24 mx-auto bg-gradient-to-r from-transparent via-white/30 to-transparent" />
+      {/* ===== STORY ===== */}
+      <AboutStory markdown={profile.about_generated_md} />
 
-          {/* ===== INFO GLASS CARDS ===== */}
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {[
-              "Full-Stack Developer",
-              "B.Tech CSE @ IIIT Bhopal",
-              "MERN + TypeScript",
-              "Agentic AI Systems",
-            ].map((text) => (
-              <div
-                key={text}
-                className="
-            rounded-xl
-            bg-gradient-to-br from-white/14 via-white/8 to-white/4
-            backdrop-blur-sm
-            border border-white/20
-            shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]
-            px-4 py-3 text-sm text-center text-gray-200
-          "
-              >
-                {text}
-              </div>
-            ))}
-          </div>
+      {/* ===== TECH ===== */}
+      <TechFootprint experience={profile.experience} />
 
-          {/* ===== MORE ABOUT ME ===== */}
-          <h2 className="mt-14 text-xl font-semibold text-center text-white/90">
-            More About Me
-          </h2>
+      {/* ===== LINKS ===== */}
+      <IdentityLinks profile={profile} />
 
-          {/* ===== MARKDOWN CONTENT ===== */}
-          <div
-            className="
-        mt-6 rounded-2xl
-        bg-gradient-to-br from-white/10 via-white/6 to-white/3
-        backdrop-blur-sm
-        border border-white/20
-        shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]
-        p-6 md:p-8
-      "
-          >
-            <article
-              className="
-          prose prose-zinc dark:prose-invert max-w-none
-          prose-p:leading-relaxed
-          prose-ul:pl-6
-          prose-li:my-1
-        "
-            >
-              {markdown ? (
-                <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                  {markdown}
-                </ReactMarkdown>
-              ) : (
-                <p className="text-zinc-400 italic">Content coming soon…</p>
-              )}
-            </article>
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================= */}
-      {/* FOOTER */}
-      {/* ================================================= */}
-      <footer className="relative z-10 mt-24 border-t border-white/10">
-        <Footer
-          links={{
-            insta_url: profile.insta_url,
-            linked_in: profile.linked_in,
-            git_hub: profile.git_hub,
-          }}
-        />
-      </footer>
+      <Footer
+        links={{
+          linked_in: profile.linked_in,
+          git_hub: profile.git_hub,
+          insta_url: profile.insta_url,
+        }}
+      />
     </div>
   );
 };
 
-/* --- Reusable List Item Component with Hover Effect (still available) --- */
-export const ListItem = ({ icon, text }) => (
-  <div className="flex items-center space-x-3 group p-2 rounded-lg transition-all duration-300 hover:bg-white/5 hover:translate-x-1">
-    <span className="text-2xl transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
-      {icon}
-    </span>
-    <span className="text-gray-300 font-medium transition-colors duration-300 group-hover:text-white">
-      {text}
-    </span>
-  </div>
-);
-
-export default AboutMeClient;
+export default AboutClient;
+const MOCK_EXPERIENCE = [
+  {
+    company: "Nebula AI Solutions",
+    role: "AI Application Engineer Intern",
+    location: "Remote",
+    start_date: "2024-09",
+    end_date: "Present",
+    is_current: true,
+    description:
+      "Building agentic workflows and integrating LLMs into enterprise web applications.",
+    highlights: [
+      "Developed a RAG-based chatbot using LangChain and Pinecone",
+      "Integrated OpenAI Assistants API with a Next.js frontend",
+      "Reduced token usage costs by 30% through prompt engineering optimization",
+    ],
+    tech_stack: ["Python", "Next.js", "LangChain", "PostgreSQL"],
+    timeline: {
+      order: 1,
+      type: "internship",
+      label: "Fall 2024",
+    },
+  },
+  {
+    company: "CDAC",
+    role: "Software Engineering Intern",
+    location: "Noida, India",
+    start_date: "2024-06",
+    end_date: "2024-08",
+    is_current: false,
+    description:
+      "Worked on backend services and access control for government digital infrastructure.",
+    highlights: [
+      "Designed secure REST APIs handling 10k+ requests/day",
+      "Implemented Role-Based Access Control (RBAC) using JWT",
+      "Optimized MongoDB aggregation pipelines, reducing query time by 40%",
+    ],
+    tech_stack: ["Node.js", "MongoDB", "Express", "Redis"],
+    timeline: {
+      order: 2,
+      type: "internship",
+      label: "Summer 2024",
+    },
+  },
+  {
+    company: "Freelance",
+    role: "Full Stack Developer",
+    location: "Remote",
+    start_date: "2023-12",
+    end_date: "2024-05",
+    is_current: false,
+    description:
+      "Delivered custom web solutions for small businesses and startups.",
+    highlights: [
+      "Built a custom e-commerce dashboard using React and TailwindCSS",
+      "Migrated a legacy PHP site to a modern MERN stack architecture",
+      "Achieved 100/100 Lighthouse performance scores on deployed sites",
+    ],
+    tech_stack: ["React", "Firebase", "Stripe API", "Tailwind"],
+    timeline: {
+      order: 3,
+      type: "freelance",
+      label: "Early 2024",
+    },
+  },
+  {
+    company: "GDSC IIIT Bhopal",
+    role: "Technical Lead",
+    location: "Bhopal, India",
+    start_date: "2023-08",
+    end_date: "2024-04",
+    is_current: false,
+    description:
+      "Leading the technical team and organizing workshops for the student community.",
+    highlights: [
+      "Conducted workshops on Git, GitHub, and Open Source",
+      "Mentored 50+ students during the Hacktoberfest event",
+      "Developed the official club website using Next.js",
+    ],
+    tech_stack: ["Community Building", "Git", "JavaScript"],
+    timeline: {
+      order: 4,
+      type: "leadership",
+      label: "2023 - 2024",
+    },
+  },
+];

@@ -31,7 +31,7 @@ body {
 
 @keyframes pulse {
   50% {
-    opacity: .5;
+    opacity: 0.5;
   }
 }
 
@@ -87,4 +87,39 @@ body {
 
 .marquee {
   will-change: transform;
+}
+
+/* ===== Animations ===== */
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* ===== Utility Classes ===== */
+
+.spin-slow {
+  animation: spin 20s linear infinite;
+}
+
+.spin-slow-reverse {
+  animation: spin 25s linear infinite reverse;
+}
+
+.pulse-slow {
+  animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }

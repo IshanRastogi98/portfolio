@@ -2,6 +2,7 @@
 import { useReveal } from "@/hooks/useReveal";
 import React, { useRef } from "react";
 import { FaLayerGroup, FaBrain, FaShieldAlt, FaBolt } from "react-icons/fa";
+import SectionHeading from "../SectionHeading";
 
 const FEATURES = [
   {
@@ -39,16 +40,7 @@ const WhatIDoSection = () => {
 
       {/* Header */}
       <div className="relative z-10 max-w-3xl mx-auto text-center mb-16">
-        <h2
-          className="
-            text-3xl sm:text-4xl md:text-5xl
-            font-extrabold tracking-tight
-            text-transparent bg-clip-text
-            bg-gradient-to-r from-purple-300 via-indigo-300 to-purple-500
-          "
-        >
-          What I Do
-        </h2>
+        <SectionHeading>What I Do</SectionHeading>
 
         <p className="mt-4 text-sm sm:text-base md:text-lg text-gray-400">
           I design, build, and scale production-ready systems — not just demos.

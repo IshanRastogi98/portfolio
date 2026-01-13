@@ -6,6 +6,7 @@ import { useReveal } from "@/hooks/useReveal";
 import { useRevealChildren } from "@/hooks/useRevealChildren";
 import ProjectFocus from "../projects/ProjectFocus";
 import { AnimatePresence } from "framer-motion";
+import SectionHeading from "../SectionHeading";
 
 const PROJECTS = [
   {
@@ -189,16 +190,7 @@ const FeaturedProjectsSection = () => {
 
         {/* header */}
         <div className="max-w-3xl mx-auto text-center mb-20">
-          <h2
-            className="
-            text-3xl sm:text-4xl md:text-5xl leading-16
-            font-extrabold tracking-tight
-            text-transparent bg-clip-text
-            bg-gradient-to-r from-purple-300 via-indigo-300 to-purple-500
-          "
-          >
-            Selected Work
-          </h2>
+          <SectionHeading>Selected Work</SectionHeading>
           <p className="mt-4 text-gray-400 text-sm sm:text-base md:text-lg">
             A few projects that represent how I design and engineer real
             systems.

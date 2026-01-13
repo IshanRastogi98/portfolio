@@ -34,14 +34,17 @@ import FeaturedProjectsSection from "@/components/landing-page/FeaturedProjectsS
 import SkillsGridSection from "@/components/landing-page/SkillsGridSection";
 import JourneySection from "@/components/landing-page/JourneySection";
 import PhilosophySection from "@/components/landing-page/PhilosophySection";
+import LottieBlobWithPicture from "@/components/LottieBlobWithPicture";
+import { ScrollSection } from "@/components/ScrollSection";
+import SectionHeading from "@/components/SectionHeading";
+import LeetCodeSection from "@/components/landing-page/LeetCodeSection";
+import ExperienceTimeline from "@/components/about/ExperienceTimeline";
 
 const page = () => {
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
 
   const boxRef = useRef(null);
-  const dpUrl = "/display-picture.webp";
-  const [dpLoaded, setDpLoaded] = useState(false);
 
   // ------- SKILL LIST ARRAY --------
   const marqueeSkills = [
@@ -55,7 +58,6 @@ const page = () => {
     { icon: <FaPython />, label: "Python" },
   ];
 
-  // pre-load DP to fade in nicely
   const fetchProfile = async () => {
     try {
       const data = await getProfile();
@@ -71,14 +73,22 @@ const page = () => {
     fetchProfile();
   }, []);
 
-  useEffect(() => {
-    const img = new Image();
-    img.src = dpUrl;
-    img.onload = () => setDpLoaded(true);
-  }, [dpUrl]);
+  const extractUsername = (url) => {
+    try {
+      return url.split("leetcode.com/")[1].replace("/", "");
+    } catch {
+      return null;
+    }
+  };
+  const leetcodeLink = profile?.additional_links?.find(
+    (l) => l.platform.toLowerCase() === "leetcode"
+  );
+  const username = leetcodeLink
+    ? extractUsername(leetcodeLink.url)
+    : "ishan_rastogi__";
 
   return (
-    <div className="min-h-screen relative bg-[#0b0f15] text-white">
+    <div className="relative min-h-screen bg-[#0b0f15] text-white">
       <Navbar />
 
       {/* Decorative blurred blobs (pointer-events-none so they don't capture touches) */}
@@ -142,35 +152,10 @@ const page = () => {
         {/* ========== RIGHT: Lottie blob + Display picture overlay ========== */}
         <div className="relative z-10 flex justify-center items-center py-6 md:py-12">
           {/* container to size the lottie and dp consistently */}
-          <div className="relative w-[220px] h-[220px] md:w-[360px] md:h-[360px] lg:w-[460px] lg:h-[460px]">
-            {/* soft background blob (underneath lottie) */}
-            <div className="absolute inset-0 rounded-full bg-gradient-to-br from-purple-700/30 to-fuchsia-500/18 blur-3xl -z-20" />
-
-            {/* the dotlottie animation */}
-            <div className="absolute inset-0 flex justify-center items-center">
-              <DotLottieReact
-                src={
-                  "https://lottie.host/babdc2a2-4b03-4aa3-bb5d-176b744ec355/alpgV6bgyd.lottie"
-                }
-                loop
-                autoplay
-                className="w-full h-full"
-              />
-            </div>
-
-            {/* Display picture overlayed on top of the blob + lottie */}
-            <img
-              src={dpUrl}
-              alt="Ishan Rastogi"
-              className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full object-cover
-                w-[110px] h-[110px] md:w-[170px] md:h-[170px] lg:w-64 lg:h-64 cursor-pointer hover:scale-105
-                ring-4 ring-white/10 shadow-xl transform transition-all duration-500
-                ${dpLoaded ? "opacity-100 scale-100" : "opacity-0 scale-95"}`}
-              style={{ backdropFilter: "blur(6px)" }}
-              loading="eager"
-              aria-hidden={dpLoaded ? "false" : "true"}
-            />
-          </div>
+          <LottieBlobWithPicture
+            className="w-[460px] h-[460px]"
+            dpClassName="w-64 h-64"
+          />
         </div>
       </section>
 
@@ -210,10 +195,121 @@ const page = () => {
         />
       </div> */}
 
-      <WhatIDoSection />
-      <FeaturedProjectsSection />
+      <ScrollSection index={1} type="erect" options={{ end: 0.33 }}>
+        <WhatIDoSection />
+      </ScrollSection>
+
+      <ScrollSection index={2} type="soft" containerType="full-width-cardless">
+        <FeaturedProjectsSection />
+      </ScrollSection>
+
+      {/* leetcode */}
+      <ScrollSection
+        index={1}
+        type="flat"
+        containerType="full-width-cardless"
+        options={{ end: 0.33 }}
+      >
+        <LeetCodeSection username={username} />
+      </ScrollSection>
+
+      {/* entry transitioned */}
       <SkillsGridSection />
-      <JourneySection />
+
+      {/* entry has beading transition */}
+      {/* <JourneySection /> */}
+      <ExperienceTimeline
+        experienceData={
+          profile?.experience ?? [
+            {
+              company: "Nebula AI Solutions",
+              role: "AI Application Engineer Intern",
+              location: "Remote",
+              start_date: "2024-09",
+              end_date: "Present",
+              is_current: true,
+              description:
+                "Building agentic workflows and integrating LLMs into enterprise web applications.",
+              highlights: [
+                "Developed a RAG-based chatbot using LangChain and Pinecone",
+                "Integrated OpenAI Assistants API with a Next.js frontend",
+                "Reduced token usage costs by 30% through prompt engineering optimization",
+              ],
+              tech_stack: ["Python", "Next.js", "LangChain", "PostgreSQL"],
+              timeline: {
+                order: 1,
+                type: "internship",
+                label: "Fall 2024",
+              },
+            },
+            {
+              company: "CDAC",
+              role: "Software Engineering Intern",
+              location: "Noida, India",
+              start_date: "2024-06",
+              end_date: "2024-08",
+              is_current: false,
+              description:
+                "Worked on backend services and access control for government digital infrastructure.",
+              highlights: [
+                "Designed secure REST APIs handling 10k+ requests/day",
+                "Implemented Role-Based Access Control (RBAC) using JWT",
+                "Optimized MongoDB aggregation pipelines, reducing query time by 40%",
+              ],
+              tech_stack: ["Node.js", "MongoDB", "Express", "Redis"],
+              timeline: {
+                order: 2,
+                type: "internship",
+                label: "Summer 2024",
+              },
+            },
+            {
+              company: "Freelance",
+              role: "Full Stack Developer",
+              location: "Remote",
+              start_date: "2023-12",
+              end_date: "2024-05",
+              is_current: false,
+              description:
+                "Delivered custom web solutions for small businesses and startups.",
+              highlights: [
+                "Built a custom e-commerce dashboard using React and TailwindCSS",
+                "Migrated a legacy PHP site to a modern MERN stack architecture",
+                "Achieved 100/100 Lighthouse performance scores on deployed sites",
+              ],
+              tech_stack: ["React", "Firebase", "Stripe API", "Tailwind"],
+              timeline: {
+                order: 3,
+                type: "freelance",
+                label: "Early 2024",
+              },
+            },
+            {
+              company: "GDSC IIIT Bhopal",
+              role: "Technical Lead",
+              location: "Bhopal, India",
+              start_date: "2023-08",
+              end_date: "2024-04",
+              is_current: false,
+              description:
+                "Leading the technical team and organizing workshops for the student community.",
+              highlights: [
+                "Conducted workshops on Git, GitHub, and Open Source",
+                "Mentored 50+ students during the Hacktoberfest event",
+                "Developed the official club website using Next.js",
+              ],
+              tech_stack: ["Community Building", "Git", "JavaScript"],
+              timeline: {
+                order: 4,
+                type: "leadership",
+                label: "2023 - 2024",
+              },
+            },
+          ]
+        }
+      />
+
+      {/* streaming effect wordwise/linewise */}
       <PhilosophySection />
 
       {/* Final CTAs */}
@@ -264,19 +360,9 @@ const page = () => {
           <div className="absolute inset-0 rounded-3xl ring-1 ring-white/10 pointer-events-none" />
 
           {/* Heading */}
-          <h1
-            data-depth="14"
-            className="
-        text-3xl sm:text-4xl md:text-6xl
-        font-extrabold tracking-tight
-        mb-4 sm:mb-6
-        text-transparent bg-clip-text
-        bg-gradient-to-br from-purple-300 via-indigo-300 to-purple-600
-        drop-shadow
-      "
-          >
+          <SectionHeading className="mb-4" props={{ "data-depth": "14" }}>
             Let’s Connect
-          </h1>
+          </SectionHeading>
 
           {/* Subtext */}
           <p
