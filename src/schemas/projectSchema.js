@@ -26,7 +26,7 @@ export const ProjectSchema = z.object({
 
     cover_image: z.url(),
 
-    gallery: z.array(z.url()).default([]),
+    gallery: z.array(z.url()).default([]).optional(),
 
     git_repo: z.url(),
 

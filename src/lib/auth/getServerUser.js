@@ -1,5 +1,6 @@
 import "server-only"
 import { adminAuth } from "../firebase-admin/firebase-admin";
+import { cookies } from "next/headers";
 
 
 /**
@@ -33,3 +34,4 @@ export async function getServerUser({ idToken }) {
         _claims: decoded,
     };
 }
+

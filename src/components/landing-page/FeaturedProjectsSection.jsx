@@ -160,7 +160,7 @@ const Card = ({ project, i, onOpen, isDimmed }) => {
   );
 };
 
-const FeaturedProjectsSection = () => {
+const FeaturedProjectsSection = ({ projects }) => {
   const sectionRef = useRef(null);
   const cardsRef = useRef(null);
   useRevealChildren(cardsRef);
@@ -199,7 +199,7 @@ const FeaturedProjectsSection = () => {
 
         {/* projects */}
         <div ref={cardsRef} className="max-w-6xl mx-auto flex flex-col gap-20">
-          {PROJECTS.map((project, i) => (
+          {projects?.map((project, i) => (
             <Card
               key={i}
               project={project}

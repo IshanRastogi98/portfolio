@@ -14,7 +14,7 @@ import { projectIdValidationSchema, ProjectSchema } from "@/schemas/projectSchem
 export async function addProject(rawData) {
 
     const parsed = ProjectSchema.safeParse(rawData)
-
+    
     if (!parsed.success) {
         const message = parsed.error.issues
             .map(issue => issue.message)
@@ -23,13 +23,16 @@ export async function addProject(rawData) {
         throw new Error(message)
     }
 
-    const data = parsed.data;
+    const data = {
+        ...parsed.data,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+    };
+    console.log(data)
     const ref = collection(db, "portfolio", "profile", "projects")
 
     const docRef = await addDoc(ref, {
         ...data,
-        created_at: serverTimestamp(),
-        updated_at: serverTimestamp(),
     });
 
     // Return the auto-generated ID

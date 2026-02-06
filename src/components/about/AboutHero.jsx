@@ -6,7 +6,7 @@ const AboutHero = ({ profile }) => {
   const imageRef = useRef(null);
   const curveRef = useRef(null);
 
-  const dpUrl = "/display-picture.webp";
+  const dpUrl = profile?.display_picture ?? "/display-picture.webp";
   const [dpLoaded, setDpLoaded] = useState(false);
 
   useEffect(() => {
@@ -56,7 +56,7 @@ const AboutHero = ({ profile }) => {
   };
 
   return (
-    <section className="relative h-[100dvh] w-full overflow-hidden flex items-center justify-center bg-[#0b0f15]">
+    <section className="relative h-[100dvh] w-full overflow-x-hidden overflow-y-clip flex items-center justify-center bg-[#0b0f15]">
       {/* ================= Background Parallax Layer ================= */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <div
@@ -87,7 +87,7 @@ const AboutHero = ({ profile }) => {
         // This ensures it morphs "into" the navbar below it.
         className="
             absolute left-0 w-full z-20 pointer-events-none overflow-hidden origin-bottom
-            bottom-[-1px] md:bottom-[10px]
+            bottom-[-2px] md:bottom-[10px]
             h-[20vh] md:h-[30vh]
         "
         style={{ willChange: "transform" }}
@@ -123,7 +123,7 @@ const AboutHero = ({ profile }) => {
 
         {/* Description */}
         <p className="text-sm md:text-lg text-gray-200/90 font-light max-w-[90%] md:max-w-2xl mx-auto leading-relaxed drop-shadow-md">
-          {profile.about_short}
+          {profile.intro_line}
         </p>
 
         {/* Scroll CTA */}

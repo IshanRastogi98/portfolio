@@ -40,9 +40,8 @@ const Card = ({ item, i }) => {
     <div
       ref={ref}
       key={i}
-      className={`relative flex flex-col md:flex-row gap-6 ${
-        i % 2 === 0 ? "md:flex-row-reverse" : ""
-      }`}
+      className={`relative flex flex-col md:flex-row gap-6 ${i % 2 === 0 ? "md:flex-row-reverse" : ""
+        }`}
     >
       {/* dot */}
       <div

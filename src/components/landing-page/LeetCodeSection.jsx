@@ -40,7 +40,7 @@ const useLeetCodeData = (username) => {
         const res = await fetch(
           `https://leetcode-stats-api.herokuapp.com/${username}`
         );
-        console.log("username", username);
+        // console.log("username", username);
         if (!res.ok) throw new Error("Failed to fetch");
 
         const json = await res.json();

@@ -3,7 +3,10 @@
 import { getServerUser } from "@/lib/auth/getServerUser";
 import { adminAuth, adminDb as db } from "@/lib/firebase-admin/firebase-admin";
 import { serializeFirestoreDoc } from "@/lib/firestore/firestore";
+import { addProject } from "@/lib/firestore/write/projects";
 import { FieldValue, Timestamp } from "firebase-admin/firestore";
+import crypto from "crypto";
+
 
 const DEV = process.env.NODE_ENV === "development";
 
@@ -381,3 +384,181 @@ export async function rejectAdminApplication({ idToken, uid }) {
         };
     }
 }
+
+// /* =========================================================
+//    GENERATE THE CLOUDINARY SIGNATURE
+// ========================================================= */
+
+export async function getCloudinarySignature({ idToken }) {
+    try {
+        // 1️⃣ Authentication check
+        if (!idToken) {
+            return {
+                type: "error",
+                message: "Missing authentication token",
+            };
+        }
+
+        // 2️⃣ Verify token with Firebase Admin
+        const decoded = await adminAuth.verifyIdToken(idToken);
+
+        // 3️⃣ Authorization (role check)
+        if (!decoded.role || decoded.role !== "master") {
+            return {
+                type: "error",
+                message: "Unauthorized access",
+            };
+        }
+
+        // 4️⃣ Generate timestamp
+        const timestamp = Math.floor(Date.now() / 1000);
+
+        // 5️⃣ Params to sign (MUST match upload params)
+        const paramsToSign = {
+            timestamp,
+            upload_preset: "portfolio_display_picture",
+        };
+
+        // 6️⃣ Generate signature
+        const signature = crypto
+            .createHash("sha1")
+            .update(
+                Object.entries(paramsToSign)
+                    .sort()
+                    .map(([key, value]) => `${key}=${value}`)
+                    .join("&") + process.env.CLOUDINARY_API_SECRET
+            )
+            .digest("hex");
+
+        // 7️⃣ Return safe data only
+        return {
+            type: "success",
+            timestamp,
+            signature,
+            apiKey: process.env.CLOUDINARY_API_KEY,
+            cloudName: process.env.CLOUDINARY_CLOUD_NAME,
+            upload_preset: "portfolio_display_picture",
+        };
+    } catch (error) {
+        if (process.env.NODE_ENV === "development") {
+            console.error("[getCloudinarySignature]", error);
+        }
+
+        return {
+            type: "error",
+            message: "Failed to generate upload signature",
+        };
+    }
+}
+
+
+
+
+
+
+
+
+// /* =========================================================
+//    CREATE PROJECT
+// ========================================================= */
+// export async function createProjectAction({ idToken, data }) {
+//     try {
+//         if (!idToken) {
+//             return { type: "error", message: "Missing authentication token" };
+//         }
+
+//         const user = await getServerUser({ idToken });
+
+//         if (!user?._claims?.role || user._claims.role !== "admin") {
+//             return { type: "error", message: "Unauthorized access" };
+//         }
+
+//         const projectId = await addProject(data);
+
+//         return {
+//             type: "created",
+//             projectId,
+//         };
+//     } catch (error) {
+//         if (DEV) {
+//             console.error("[createProjectAction]", error);
+//         }
+
+//         return {
+//             type: "error",
+//             message: error.message || "Failed to create project",
+//         };
+//     }
+// }
+
+// /* =========================================================
+//    UPDATE PROJECT
+// ========================================================= */
+// export async function updateProjectAction({ idToken, data }) {
+//     try {
+//         if (!idToken) {
+//             return { type: "error", message: "Missing authentication token" };
+//         }
+
+//         const user = await getServerUser({ idToken });
+
+//         if (!user?._claims?.role || user._claims.role !== "admin") {
+//             return { type: "error", message: "Unauthorized access" };
+//         }
+
+//         await updateProject(data);
+
+//         return {
+//             type: "updated",
+//         };
+//     } catch (error) {
+//         if (DEV) {
+//             console.error("[updateProjectAction]", error);
+//         }
+
+//         return {
+//             type: "error",
+//             message: error.message || "Failed to update project",
+//         };
+//     }
+// }
+
+
+// /* =========================================================
+//    DELETE PROJECT
+// ========================================================= */
+// export async function deleteProjectAction({ idToken, projectId }) {
+//     try {
+//         if (!idToken) {
+//             return { type: "error", message: "Missing authentication token" };
+//         }
+
+//         const user = await getServerUser({ idToken });
+
+//         if (!user?._claims?.role || user._claims.role !== "admin") {
+//             return { type: "error", message: "Unauthorized access" };
+//         }
+
+//         if (!projectId) {
+//             return { type: "error", message: "Invalid project id" };
+//         }
+
+//         await deleteProject(projectId);
+
+//         return {
+//             type: "deleted",
+//         };
+//     } catch (error) {
+//         if (DEV) {
+//             console.error("[deleteProjectAction]", error);
+//         }
+
+//         return {
+//             type: "error",
+//             message: error.message || "Failed to delete project",
+//         };
+//     }
+// }
+
+
+

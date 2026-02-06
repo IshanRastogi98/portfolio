@@ -55,7 +55,8 @@ body {
 
 .marquee {
   display: flex;
-  width: max-content; /* IMPORTANT for smooth looping */
+  width: max-content;
+  /* IMPORTANT for smooth looping */
   animation: marquee-scroll 30s linear infinite;
 }
 
@@ -95,16 +96,19 @@ body {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
 }
 
 @keyframes pulse {
+
   0%,
   100% {
     opacity: 1;
   }
+
   50% {
     opacity: 0.5;
   }
@@ -122,4 +126,47 @@ body {
 
 .pulse-slow {
   animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Target the root with high specificity to override defaults */
+.filepond--root.filepond--root[data-style-panel-layout~='circle'] {
+  width: 170px;
+  height: 170px;
+  margin: 0 auto;
+}
+
+/* Background & Border to match Tech Arsenal */
+.filepond--root[data-style-panel-layout~='circle'] .filepond--panel-root {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(168, 85, 247, 0.2) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Fix the label color and visibility */
+.filepond--root[data-style-panel-layout~='circle'] .filepond--drop-label label {
+  color: #94a3b8 !important;
+  /* gray-400 */
+  font-family: inherit;
+  font-size: 12px !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+
+
+/* Error State - Subtle Red Glass */
+.filepond--root[data-filepond-item-state*='error'] .filepond--panel-root {
+  background-color: rgba(239, 68, 68, 0.1) !important;
+  border-color: rgba(239, 68, 68, 0.4) !important;
+}
+
+.filepond--item-panel.filepond--item-panel--invalid {
+  background-color: rgba(239, 68, 68, 0.15);
+}
+
+.filepond--file-status {
+  font-weight: 600;
+  color: #ef4444;
 }

@@ -2,7 +2,7 @@
 import React, { useRef } from "react";
 import { motion } from "framer-motion";
 import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
-import { handleBoxTilt, resetTilt } from "@/helpers/cardTiltHandler";
+import { canUseTilt, handleBoxTilt, resetTilt } from "@/helpers/cardTiltHandler";
 import Link from "next/link";
 
 const Footer = ({
@@ -20,7 +20,7 @@ const Footer = ({
   };
 
   return (
-    <footer className="relative bg-transparent w-full px-16 py-10  text-white overflow-hidden">
+    <footer className="relative bg-transparent w-full px-4 sm:px-10 py-10  text-white overflow-hidden">
       {/* Floating Glow Blobs */}
       <div className="absolute w-40 h-40 bg-purple-800/40 blur-3xl rounded-full top-60 -left-10"></div>
       <div className="absolute w-40 h-40 bg-blue-800/40 blur-3xl rounded-full bottom-0 right-0"></div>
@@ -28,13 +28,13 @@ const Footer = ({
       {/* Glass Panel Footer Box */}
       <motion.div
         ref={boxRef}
-        onMouseMove={(e) => handleBoxTilt(e, boxRef, 4, 1)}
-        onMouseLeave={() => resetTilt(boxRef)}
+        onMouseMove={(e) => canUseTilt(boxRef) && handleBoxTilt(e, boxRef, 4, 1)}
+        onMouseLeave={() => canUseTilt(boxRef) && resetTilt(boxRef)}
         variants={fadeUp}
         initial="hidden"
         whileInView="show"
         className="
-          relative mx-auto 
+          relative mx-auto w-full
           bg-white/10 backdrop-blur-xl 
           border border-white/20 shadow-2xl
           rounded-2xl p-8 sm:p-10 
