@@ -54,7 +54,7 @@ export default function ProjectTile({ project, onOpen, isDimmed }) {
           // Added: flex items-center justify-center (to center the icon)
           className={`w-12 h-12 rounded-lg mb-4 shadow-lg flex items-center justify-center`}
           style={{
-            backgroundImage: generateSoftGradient(project.colour),
+            backgroundImage: generateSoftGradient(project.color),
           }}
         >
           <Code color={contrastColor} size={24} strokeWidth={2} />

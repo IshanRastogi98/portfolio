@@ -136,6 +136,7 @@ const HomeClient = ({ data }) => {
         <div className="relative z-10 flex justify-center items-center py-6 md:py-12">
           {/* container to size the lottie and dp consistently */}
           <LottieBlobWithPicture
+            display_picture_url={profile?.display_picture}
             className="w-[460px] h-[460px]"
             dpClassName="w-64 h-64"
           />

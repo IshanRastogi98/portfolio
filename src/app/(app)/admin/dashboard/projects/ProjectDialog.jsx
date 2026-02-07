@@ -1,43 +1,37 @@
 "use client";
-import { useEffect, useRef } from "react";
 import ProjectForm from "./ProjectForm";
+import { motion } from "framer-motion";
 
 export default function ProjectDialog({ open, onClose, project, onSaved }) {
-  const cancelRef = useRef(null);
-
-  // Close on ESC and Focus Management
-  // useEffect(() => {
-  //   if (!open) return;
-
-  //   const onKeyDown = (e) => {
-  //     if (e.key === "Escape") onClose();
-  //   };
-
-  //   window.addEventListener("keydown", onKeyDown);
-
-  //   return () => {
-  //     window.removeEventListener("keydown", onKeyDown);
-  //   };
-  // }, [open, onClose]);
-  console.log("open state", open);
   if (!open) return null;
 
   return (
-    <div
-      // onClick={onClose}
-      className="fixed inset-0 z-50 flex p-8 items-center justify-center bg-black/30 backdrop-blur-sm h-screen"
-    >
-      <div className="w-full max-w-3xl rounded-2xl bg-white dark:bg-zinc-900 px-4 py-8 max-h-[80vh] flex flex-col items-center justify-center">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8">
+      {/* Backdrop */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        onClick={onClose}
+        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+      />
+
+      {/* Modal Content */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95, y: 20 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.95, y: 20 }}
+        className="relative w-full max-w-5xl h-[90vh] rounded-3xl bg-[#0f1115] border border-white/10 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
+      >
         <ProjectForm
           initialData={project}
           onCancel={onClose}
-          cancelRef={cancelRef}
           onSaved={(data) => {
             onSaved(data);
             onClose();
           }}
         />
-      </div>
+      </motion.div>
     </div>
   );
 }

@@ -3,8 +3,16 @@ import { cn } from "@/lib/utils";
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import React, { useEffect, useState } from "react";
 
-const LottieBlobWithPicture = ({ className = "", dpClassName = "" }) => {
-  const dpUrl = "/display-picture.webp";
+const LottieBlobWithPicture = ({ display_picture_url, className = "", dpClassName = "" }) => {
+  const rawDpUrl = display_picture_url;
+
+  const dpUrl = rawDpUrl
+    ? rawDpUrl.replace(
+      "/upload/",
+      "/upload/f_auto,q_auto:best,w_480,c_fill,g_auto/"
+    )
+    : "/display-picture.webp";
+
   const [dpLoaded, setDpLoaded] = useState(false);
   // pre-load DP to fade in nicely
   useEffect(() => {

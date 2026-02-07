@@ -10,7 +10,7 @@ export default function AdminShell({ children }) {
       <div
         className="
           min-h-screen
-          bg-gradient-to-br
+          bg-linear-to-br
           from-zinc-100 via-white to-zinc-100
           dark:from-zinc-950 dark:via-zinc-900 dark:to-zinc-950
           text-zinc-900 dark:text-zinc-100

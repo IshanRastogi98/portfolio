@@ -22,27 +22,25 @@ export const ProjectSchema = z.object({
         .array(z.string())
         .min(1),
 
-    tags: z.array(z.string()).default([]),
+    tags: z.array(z.string()).default([]).optional(),
 
-    cover_image: z.url(),
+    cover_image: z.object({ url: z.url(), public_id: z.string() }),
 
-    gallery: z.array(z.url()).default([]).optional(),
+    gallery: z.array(z.object({ url: z.url(), public_id: z.string() })).or(z.array([])).optional(),
 
-    git_repo: z.url(),
+    git_repo: z.url().or(z.literal("")).optional(),
 
-    live_demo: z.url().nullable(),
+    live_demo: z.url().or(z.literal("")).optional(),
 
     featured: z.boolean().default(false),
 
-    featured_order: z.number().int().nullable(),
+    featured_order: z.number().int().min(0).default(0).optional(),
 
     color: z
         .string()
         .regex(/^#[0-9A-Fa-f]{6}$/)
-        .nullable(),
+        .or(z.literal("")).optional(),
 
-    status: z.enum(["draft", "published"]),
+    status: z.enum(["draft", "published"]).default("draft"),
 
-    createdAt: z.number(),
-    updatedAt: z.number(),
 })

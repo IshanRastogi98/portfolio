@@ -14,7 +14,7 @@ import { projectIdValidationSchema, ProjectSchema } from "@/schemas/projectSchem
 export async function addProject(rawData) {
 
     const parsed = ProjectSchema.safeParse(rawData)
-    
+
     if (!parsed.success) {
         const message = parsed.error.issues
             .map(issue => issue.message)
@@ -25,10 +25,10 @@ export async function addProject(rawData) {
 
     const data = {
         ...parsed.data,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
+        created_at: serverTimestamp(),
+        updated_at: serverTimestamp(),
     };
-    console.log(data)
+    // console.log(data)
     const ref = collection(db, "portfolio", "profile", "projects")
 
     const docRef = await addDoc(ref, {
@@ -61,6 +61,7 @@ export async function updateProject(rawData) {
     }
 
     const data = parsed.data;
+    delete data.id;
     const projectId = parsedId.data
     const projectRef = doc(
         db,
@@ -73,8 +74,6 @@ export async function updateProject(rawData) {
 
     await updateDoc(projectRef, {
         ...data,
-        live_demo: data.live_demo?.length > 0 ? data.live_demo : null,
-        updated_at: serverTimestamp(),
     });
 }
 

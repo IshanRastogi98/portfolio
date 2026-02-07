@@ -110,12 +110,15 @@ export default function ProfileForm({ profileFetched }) {
           <div className="profile-pond-wrapper">
             <FilePond
               // Profile Picture specific settings
-              labelIdle={`Drag & Drop your picture or <span class="filepond--label-action">Browse</span>`}
               imagePreviewHeight={170}
               imageCropAspectRatio="1:1"
-              imageResizeTargetWidth={200}
-              imageResizeTargetHeight={200}
+
+              // ❌ REMOVE resize – do NOT resize at upload time
+              // imageResizeTargetWidth={200}
+              // imageResizeTargetHeight={200}
+
               stylePanelLayout="compact circle"
+
               labelFileProcessingError="Upload error"
               labelFileProcessingAborted="Upload cancelled"
               labelTapToRetry="Tap to retry"
@@ -125,11 +128,13 @@ export default function ProfileForm({ profileFetched }) {
               styleProgressIndicatorPosition="right bottom"
               styleButtonRemoveItemPosition="left bottom"
               styleButtonProcessItemPosition="right bottom"
+
+              // ✅ Keep validation – does NOT affect quality
               allowFileSizeValidation={true}
-              maxFileSize="2MB"
+              maxFileSize="5MB"
 
               labelMaxFileSizeExceeded="Image is too large"
-              labelMaxFileSize="Maximum file size is 2 MB"
+              labelMaxFileSize="Maximum file size is 5 MB"
 
               allowFileTypeValidation={true}
               acceptedFileTypes={["image/jpeg", "image/png", "image/webp"]}
@@ -150,7 +155,7 @@ export default function ProfileForm({ profileFetched }) {
                 },
                 process: async (fieldName, file, _, load, error, progress) => {
                   try {
-                    const sig = await getCloudinarySignature({ idToken: await getToken() });
+                    const sig = await getCloudinarySignature({ idToken: await getToken(), type: "profile" });
 
                     const formData = new FormData();
                     formData.append("file", file);

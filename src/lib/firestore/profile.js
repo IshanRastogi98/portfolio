@@ -77,7 +77,7 @@ export async function getHomeSpecificData() {
     const featuredProjectsQuery = query(
         collection(db, "portfolio", "profile", "projects"),
         where("featured", "==", true),
-        orderBy("projects.featured_order", "asc")
+        // orderBy("projects.featured_order", "asc")
     );
 
     try {
@@ -90,7 +90,7 @@ export async function getHomeSpecificData() {
         if (!profileSnap.exists()) {
             throw new Error("Profile document does not exist");
         }
-
+        // console.log(featuredProjectsSnap.docs.map(doc => doc.data()));
         const profileData = profileSnap.data();
         const experience = experienceSnap.docs.map(doc => doc.data());
         const featuredProjects = featuredProjectsSnap.docs.map(doc => doc.data());

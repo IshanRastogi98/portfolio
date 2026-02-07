@@ -17,6 +17,7 @@ import {
   ChevronUp,
   ChevronLeft,
   ChevronRight,
+  Lock,
   Star,
 } from "lucide-react";
 
@@ -101,8 +102,8 @@ export default function ProjectFocus({ project, onClose }) {
         {/* HEADER / COVER IMAGE AREA */}
         <div className="relative h-48 md:h-72 w-full shrink-0 group">
           <img
-            src={project.cover_image}
-            alt={project.title}
+            src={project.cover_image?.url}
+            alt={project.title || "Project Cover Image"}
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
 
@@ -131,10 +132,9 @@ export default function ProjectFocus({ project, onClose }) {
               className={`
                 px-3 py-1 rounded-full text-xs font-medium tracking-wide uppercase
                 border
-                ${
-                  project.status === "published"
-                    ? "bg-emerald-950/60 border-emerald-500/30 text-emerald-200"
-                    : "bg-yellow-950/60 border-yellow-500/30 text-yellow-200"
+                ${project.status === "published"
+                  ? "bg-emerald-950/60 border-emerald-500/30 text-emerald-200"
+                  : "bg-yellow-950/60 border-yellow-500/30 text-yellow-200"
                 }
               `}
             >
@@ -174,18 +174,30 @@ export default function ProjectFocus({ project, onClose }) {
             </div>
 
             <div className="flex flex-wrap gap-3 shrink-0">
-              <a
-                href={project.git_repo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="
-                    flex items-center gap-2 px-5 py-2.5 rounded-xl
-                    bg-white text-black font-semibold text-sm
-                    hover:bg-gray-200 transition-transform active:scale-95
-                  "
-              >
-                <Github size={18} /> Code
-              </a>
+              {project.git_repo ? (
+                <a
+                  href={project.git_repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="
+      flex items-center gap-2 px-5 py-2.5 rounded-xl
+      bg-white text-black font-semibold text-sm
+      hover:bg-gray-200 transition-transform active:scale-95
+    "
+                >
+                  <Github size={18} /> Code
+                </a>
+              ) : (
+                <div
+                  className="
+      flex items-center gap-2 px-5 py-2.5 rounded-xl
+      bg-zinc-800/50 text-zinc-400 font-semibold text-sm
+      border border-white/5 cursor-not-allowed
+    "
+                >
+                  <Lock size={18} /> Private
+                </div>
+              )}
 
               {project.live_demo && (
                 <a
@@ -208,7 +220,7 @@ export default function ProjectFocus({ project, onClose }) {
             {/* DESCRIPTION SECTION */}
             <div className="md:col-span-2 space-y-6">
               <div className="prose prose-invert max-w-none">
-                <motion.div layout>
+                <motion.div>
                   <p className="text-gray-300 text-base md:text-lg leading-7 whitespace-pre-wrap">
                     {isExpanded || !isLongDescription
                       ? project.description
@@ -238,11 +250,11 @@ export default function ProjectFocus({ project, onClose }) {
               <div className="flex flex-wrap gap-4 text-xs text-gray-500 pt-4 border-t border-white/5">
                 <div className="flex items-center gap-1.5">
                   <Calendar size={14} /> Created:{" "}
-                  {formatDate(project.createdAt)}
+                  {formatDate(project.created_at)}
                 </div>
-                {project.updatedAt && (
+                {project.updated_at && (
                   <div className="flex items-center gap-1.5">
-                    <Clock size={14} /> Updated: {formatDate(project.updatedAt)}
+                    <Clock size={14} /> Updated: {formatDate(project.updated_at)}
                   </div>
                 )}
               </div>

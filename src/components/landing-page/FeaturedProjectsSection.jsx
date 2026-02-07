@@ -93,7 +93,7 @@ const Card = ({ project, i, onOpen, isDimmed }) => {
       {/* IMAGE */}
       <div className="relative rounded-3xl grow shrink basis-0 overflow-hidden">
         <img
-          src={project.cover_image}
+          src={project.cover_image.url}
           alt={project.title}
           className="
             w-full h-full object-cover

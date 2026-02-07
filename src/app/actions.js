@@ -389,7 +389,7 @@ export async function rejectAdminApplication({ idToken, uid }) {
 //    GENERATE THE CLOUDINARY SIGNATURE
 // ========================================================= */
 
-export async function getCloudinarySignature({ idToken }) {
+export async function getCloudinarySignature({ idToken, type = "default" }) {
     try {
         // 1️⃣ Authentication check
         if (!idToken) {
@@ -398,7 +398,6 @@ export async function getCloudinarySignature({ idToken }) {
                 message: "Missing authentication token",
             };
         }
-
         // 2️⃣ Verify token with Firebase Admin
         const decoded = await adminAuth.verifyIdToken(idToken);
 
@@ -414,9 +413,17 @@ export async function getCloudinarySignature({ idToken }) {
         const timestamp = Math.floor(Date.now() / 1000);
 
         // 5️⃣ Params to sign (MUST match upload params)
+        let upload_preset = "portfolio_default";
+        if (type === "profile") {
+            upload_preset = "portfolio_display_picture";
+        } else if (type === "project_cover") {
+            upload_preset = "project_cover_picture";
+        } else if (type === "project_gallery") {
+            upload_preset = "project_gallery_picture";
+        }
         const paramsToSign = {
             timestamp,
-            upload_preset: "portfolio_display_picture",
+            upload_preset,
         };
 
         // 6️⃣ Generate signature
@@ -437,7 +444,7 @@ export async function getCloudinarySignature({ idToken }) {
             signature,
             apiKey: process.env.CLOUDINARY_API_KEY,
             cloudName: process.env.CLOUDINARY_CLOUD_NAME,
-            upload_preset: "portfolio_display_picture",
+            upload_preset,
         };
     } catch (error) {
         if (process.env.NODE_ENV === "development") {
