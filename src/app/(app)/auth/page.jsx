@@ -167,7 +167,9 @@ const AuthPage = () => {
             {mode === "signin" ? "Admin Access" : "Request Access"}
           </h1>
           <p className="text-gray-400 text-sm mt-3">
-            {mode === "signin" ? "Enter your credentials to continue" : "Create an account to request admin privileges"}
+            {mode === "signin"
+              ? "Enter your credentials to continue"
+              : "Create an account to request admin privileges"}
           </p>
         </div>
 
@@ -227,6 +229,20 @@ const AuthPage = () => {
                 {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
             </div>
+
+            {/* Forgot Password Link - Only shown in Sign In mode */}
+            {mode === "signin" && (
+              <div className="flex justify-end px-1">
+                <button
+                  type="button"
+                  onClick={() => setShowForgotPassword(true)}
+                  className="text-[11px] font-bold uppercase tracking-wider text-zinc-500 hover:text-purple-400 transition-colors"
+                >
+                  Forgot Password?
+                </button>
+              </div>
+            )}
+
             {errors.password && (
               <p className="text-red-400 text-xs pl-1">
                 {errors.password.message}
@@ -235,7 +251,9 @@ const AuthPage = () => {
           </div>
 
           {mode === "signup" && (
-            <div className="space-y-1.5">
+            <div className="space-y-1.5 mt-4">
+              {" "}
+              {/* Added margin to separate from confirmed password */}
               <div className="relative group">
                 <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 group-hover:text-purple-400 transition-colors w-5 h-5" />
                 <input
@@ -256,15 +274,17 @@ const AuthPage = () => {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="group relative w-full flex items-center justify-center gap-2 py-3.5 px-4 bg-linear-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white rounded-xl font-bold shadow-lg shadow-purple-500/20 hover:shadow-purple-500/30 transition-all disabled:opacity-70 disabled:cursor-not-allowed mt-4 overflow-hidden"
+            className="group relative w-full flex items-center justify-center gap-2 py-3.5 px-4 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white rounded-xl font-bold shadow-lg shadow-purple-500/20 hover:shadow-purple-500/30 transition-all disabled:opacity-70 disabled:cursor-not-allowed mt-6 overflow-hidden"
           >
-            <span className="absolute inset-0 w-full h-full bg-linear-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-shimmer" />
+            <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-shimmer" />
             {isSubmitting ? (
               <Loader loadingText="Processing..." />
             ) : (
               <>
                 {mode === "signin" ? "Sign In" : "Create Account"}
-                {!isSubmitting && <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />}
+                {!isSubmitting && (
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                )}
               </>
             )}
           </button>
@@ -272,12 +292,14 @@ const AuthPage = () => {
 
         <div className="mt-8 pt-6 border-t border-white/5 text-center">
           <p className="text-sm text-zinc-400">
-            {mode === "signin" ? "Don't have an account?" : "Already have an account?"}
+            {mode === "signin"
+              ? "Don't have an account?"
+              : "Already have an account?"}
             <button
               onClick={() => {
-                setMode(mode === "signin" ? "signup" : "signin")
-                form.reset()
-                setShowPassword(false)
+                setMode(mode === "signin" ? "signup" : "signin");
+                form.reset();
+                setShowPassword(false);
               }}
               className="ml-2 font-semibold text-purple-300 hover:text-purple-200 hover:underline transition-colors"
             >
