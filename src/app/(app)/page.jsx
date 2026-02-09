@@ -12,7 +12,6 @@ export default async function AboutPage() {
       new Set(data?.experience?.flatMap((e) => e.tech_stack) || [])
     ).sort();
     data.tech_footprints = tech_footprints;
-    throw new Error("Test error");
   } catch (error) {
     if (process.env.NODE_ENV === "development")
       console.log("[Home page data fetch error]", error);
