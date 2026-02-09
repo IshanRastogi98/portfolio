@@ -312,7 +312,7 @@ export async function approveAdminApplication({ idToken, uid }) {
             isAdmin: true,
             isMaster: false,
         });
-        await adminAuth.revokeRefreshTokens(uid);
+        // await adminAuth.revokeRefreshTokens(uid);
 
         // 2️⃣ Update application
         await appRef.update({
@@ -344,14 +344,13 @@ export async function rejectAdminApplication({ idToken, uid }) {
                 message: "Missing authentication token",
             };
         }
-        const master = await getServerUser({ idToken });
-
-        if (!master._claims.role || master._claims.role !== "master") {
-            return { type: "error", message: "Unauthorized access" };
-        }
-
         if (!uid) {
             return { type: "error", message: "Invalid user id" };
+        }
+
+        const master = await getServerUser({ idToken });
+        if (!master._claims.role || master._claims.role !== "master") {
+            return { type: "error", message: "Unauthorized access" };
         }
 
         const appRef = db.collection("admin_applications").doc(uid);

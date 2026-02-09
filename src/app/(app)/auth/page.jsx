@@ -5,8 +5,7 @@ import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
-import { Eye, EyeOff } from "lucide-react";
-import { FiMail, FiLock, FiUser } from "react-icons/fi";
+import { Eye, EyeOff, Mail, Lock, User, ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 import { useAuth } from "@/contexts/AuthProvider";
@@ -15,7 +14,7 @@ import Loader from "@/components/Loader";
 import { VerifyEmailModal } from "@/components/auth/VerifyEmailModal";
 import { AdminApplicationSentModal } from "@/components/auth/AdminApplicationSentModal";
 import { cn } from "@/lib/utils";
-import { genericBtn } from "@/configs/uiTokens";
+import { ForgotPasswordModal } from "@/components/auth/ForgotPasswordModal";
 
 const AuthPage = () => {
   const router = useRouter();
@@ -26,6 +25,7 @@ const AuthPage = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [showVerify, setShowVerify] = useState(false);
   const [showAdminApplication, setShowAdminApplication] = useState(false);
+  const [showForgotPassword, setShowForgotPassword] = useState(false);
 
   const schema = mode === "signin" ? SignInSchema : AdminSignUpSchema;
 
@@ -144,137 +144,156 @@ const AuthPage = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-900">
+      <div className="min-h-screen flex items-center justify-center bg-[#0b0d12]">
         <Loader loadingText="Loading..." />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-900 flex items-center justify-center p-4 relative overflow-hidden text-white">
-      {/* Glow */}
-      <div className="absolute w-72 h-72 bg-purple-700/40 blur-3xl rounded-full -top-10 -left-10" />
-      <div className="absolute w-72 h-72 bg-blue-700/40 blur-3xl rounded-full bottom-10 right-10" />
+    <div className="min-h-screen bg-[#0b0d12] flex items-center justify-center p-4 relative overflow-hidden text-white">
+      {/* Ambient Background Glows */}
+      <div className="pointer-events-none fixed -top-20 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-purple-600/10 blur-[150px]" />
+      <div className="pointer-events-none fixed bottom-0 right-0 w-[400px] h-[400px] rounded-full bg-indigo-600/5 blur-[120px]" />
 
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.5 }}
-        className="relative z-10 max-w-md w-full bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl px-8 py-10 shadow-2xl"
+        className="relative z-10 max-w-md w-full bg-white/2 backdrop-blur-xl border border-white/5 rounded-3xl p-8 md:p-10 shadow-2xl"
       >
-        <h1 className="text-3xl font-extrabold text-purple-200 text-center">
-          {mode === "signin" ? "Admin Sign In" : "Admin Sign Up"}
-        </h1>
-
-        <p className="text-center text-gray-300 text-sm mt-2 mb-8">
-          Authorized Personnel Only
-        </p>
+        <div className="text-center mb-10">
+          <h1 className="text-3xl font-extrabold tracking-tight bg-clip-text text-transparent bg-linear-to-r from-purple-300 via-indigo-300 to-purple-500">
+            {mode === "signin" ? "Admin Access" : "Request Access"}
+          </h1>
+          <p className="text-gray-400 text-sm mt-3">
+            {mode === "signin" ? "Enter your credentials to continue" : "Create an account to request admin privileges"}
+          </p>
+        </div>
 
         <form
           onSubmit={form.handleSubmit(onSubmit)}
           className="flex flex-col gap-5"
         >
           {mode === "signup" && (
-            <div className="relative">
-              <FiUser className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
-              <input
-                placeholder="Full Name"
-                {...form.register("name")}
-                className="w-full pl-12 pr-4 py-3 bg-white/10 rounded-xl border border-white/20 focus:ring-2 focus:ring-purple-400"
-              />
+            <div className="space-y-1.5">
+              <div className="relative group">
+                <User className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 group-hover:text-purple-400 transition-colors w-5 h-5" />
+                <input
+                  placeholder="Full Name"
+                  {...form.register("name")}
+                  className="w-full pl-12 pr-4 py-3.5 bg-white/5 rounded-xl border border-white/5 focus:border-purple-500/30 focus:bg-white/10 focus:ring-4 focus:ring-purple-500/10 transition-all outline-none placeholder:text-zinc-600 font-medium"
+                />
+              </div>
               {errors.name && (
-                <p className="text-red-500 text-xs mt-1">
+                <p className="text-red-400 text-xs pl-1">
                   {errors.name.message}
                 </p>
               )}
             </div>
           )}
 
-          <div className="relative">
-            <FiMail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
-            <input
-              type="email"
-              placeholder="Email"
-              {...form.register("email")}
-              className="w-full pl-12 pr-4 py-3 bg-white/10 rounded-xl border border-white/20 focus:ring-2 focus:ring-purple-400"
-            />
+          <div className="space-y-1.5">
+            <div className="relative group">
+              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 group-hover:text-purple-400 transition-colors w-5 h-5" />
+              <input
+                type="email"
+                placeholder="Email Address"
+                {...form.register("email")}
+                className="w-full pl-12 pr-4 py-3.5 bg-white/5 rounded-xl border border-white/5 focus:border-purple-500/30 focus:bg-white/10 focus:ring-4 focus:ring-purple-500/10 transition-all outline-none placeholder:text-zinc-600 font-medium"
+              />
+            </div>
+            {errors.email && (
+              <p className="text-red-400 text-xs pl-1">
+                {errors.email.message}
+              </p>
+            )}
           </div>
 
-          <div className="relative">
-            <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
-            <input
-              type={showPassword ? "text" : "password"}
-              placeholder="Password"
-              {...form.register("password")}
-              className="w-full pl-12 pr-12 py-3 bg-white/10 rounded-xl border border-white/20 focus:ring-2 focus:ring-purple-400"
-            />
-            <button
-              type="button"
-              onClick={() => setShowPassword((v) => !v)}
-              className="absolute right-4 top-1/2 -translate-y-1/2"
-            >
-              {showPassword ? <EyeOff /> : <Eye />}
-            </button>
+          <div className="space-y-1.5">
+            <div className="relative group">
+              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 group-hover:text-purple-400 transition-colors w-5 h-5" />
+              <input
+                type={showPassword ? "text" : "password"}
+                placeholder="Password"
+                {...form.register("password")}
+                className="w-full pl-12 pr-12 py-3.5 bg-white/5 rounded-xl border border-white/5 focus:border-purple-500/30 focus:bg-white/10 focus:ring-4 focus:ring-purple-500/10 transition-all outline-none placeholder:text-zinc-600 font-medium"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300 transition-colors p-1"
+              >
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
+            {errors.password && (
+              <p className="text-red-400 text-xs pl-1">
+                {errors.password.message}
+              </p>
+            )}
           </div>
 
           {mode === "signup" && (
-            <div className="relative">
-              <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
-              <input
-                type="password"
-                placeholder="Confirm Password"
-                {...form.register("confirmPassword")}
-                className="w-full pl-12 pr-4 py-3 bg-white/10 rounded-xl border border-white/20 focus:ring-2 focus:ring-purple-400"
-              />
+            <div className="space-y-1.5">
+              <div className="relative group">
+                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 group-hover:text-purple-400 transition-colors w-5 h-5" />
+                <input
+                  type="password"
+                  placeholder="Confirm Password"
+                  {...form.register("confirmPassword")}
+                  className="w-full pl-12 pr-4 py-3.5 bg-white/5 rounded-xl border border-white/5 focus:border-purple-500/30 focus:bg-white/10 focus:ring-4 focus:ring-purple-500/10 transition-all outline-none placeholder:text-zinc-600 font-medium"
+                />
+              </div>
+              {errors.confirmPassword && (
+                <p className="text-red-400 text-xs pl-1">
+                  {errors.confirmPassword.message}
+                </p>
+              )}
             </div>
           )}
 
           <button
             type="submit"
             disabled={isSubmitting}
-            className={cn(
-              genericBtn,
-              "bg-purple-600! hover:bg-purple-700! disabled:opacity-60!"
-            )}
+            className="group relative w-full flex items-center justify-center gap-2 py-3.5 px-4 bg-linear-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white rounded-xl font-bold shadow-lg shadow-purple-500/20 hover:shadow-purple-500/30 transition-all disabled:opacity-70 disabled:cursor-not-allowed mt-4 overflow-hidden"
           >
+            <span className="absolute inset-0 w-full h-full bg-linear-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-shimmer" />
             {isSubmitting ? (
               <Loader loadingText="Processing..." />
-            ) : mode === "signin" ? (
-              "Sign In"
             ) : (
-              "Create Account"
+              <>
+                {mode === "signin" ? "Sign In" : "Create Account"}
+                {!isSubmitting && <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />}
+              </>
             )}
           </button>
         </form>
 
-        <p className="text-center text-sm text-gray-400 mt-6">
-          {mode === "signin" ? (
-            <>
-              New admin?{" "}
-              <button
-                onClick={() => setMode("signup")}
-                className="text-purple-300 hover:underline"
-              >
-                Create account
-              </button>
-            </>
-          ) : (
-            <>
-              Already have access?{" "}
-              <button
-                onClick={() => setMode("signin")}
-                className="text-purple-300 hover:underline"
-              >
-                Sign in
-              </button>
-            </>
-          )}
-        </p>
+        <div className="mt-8 pt-6 border-t border-white/5 text-center">
+          <p className="text-sm text-zinc-400">
+            {mode === "signin" ? "Don't have an account?" : "Already have an account?"}
+            <button
+              onClick={() => {
+                setMode(mode === "signin" ? "signup" : "signin")
+                form.reset()
+                setShowPassword(false)
+              }}
+              className="ml-2 font-semibold text-purple-300 hover:text-purple-200 hover:underline transition-colors"
+            >
+              {mode === "signin" ? "Request Access" : "Sign In"}
+            </button>
+          </p>
+        </div>
       </motion.div>
 
       <VerifyEmailModal
         open={showVerify}
         onClose={() => setShowVerify(false)}
+      />
+      <ForgotPasswordModal
+        open={showForgotPassword}
+        onClose={() => setShowForgotPassword(false)}
       />
       <AdminApplicationSentModal
         open={showAdminApplication}

@@ -1,6 +1,6 @@
 "use client";
 
-import { dangerBtn, genericBtn } from "@/configs/uiTokens"; // Assuming these exist
+import { dangerBtn, genericBtn } from "@/configs/uiTokens";
 import { cn } from "@/lib/utils";
 import { Loader2 } from "lucide-react";
 import { useEffect, useRef } from "react";
@@ -9,7 +9,7 @@ export default function GenericConfirmDialog({
   isOpen,
   onClose,
   onConfirm,
-  payload, // Generic data (id, object, etc.)
+  payload,
   title = "Are you sure?",
   description = "This action cannot be undone.",
   confirmLabel = "Delete",
@@ -29,7 +29,6 @@ export default function GenericConfirmDialog({
 
     window.addEventListener("keydown", onKeyDown);
 
-    // Focus Cancel button for safety (prevent accidental enter-key deletion)
     const timeoutId = setTimeout(() => cancelRef.current?.focus(), 50);
 
     return () => {
@@ -67,13 +66,13 @@ export default function GenericConfirmDialog({
         </div>
 
         {/* Actions */}
-        <div className="flex justify-end gap-3 px-6 py-4 bg-zinc-50/50 dark:bg-zinc-900/50 border-t border-zinc-100 dark:border-zinc-800">
+        <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 px-6 py-4 bg-zinc-50/50 dark:bg-zinc-900/50 border-t border-zinc-100 dark:border-zinc-800">
           <button
             ref={cancelRef}
             type="button"
             onClick={onClose}
             disabled={isLoading}
-            className={genericBtn} // Your existing token
+            className={cn(genericBtn, "w-full sm:w-auto h-11 sm:h-10")} // Full width on mobile
           >
             {cancelLabel}
           </button>
@@ -83,8 +82,10 @@ export default function GenericConfirmDialog({
             disabled={isLoading}
             onClick={() => onConfirm(payload)}
             className={cn(
-              "inline-flex items-center gap-2 transition-all",
-              variant === "danger" ? dangerBtn : genericBtn // Dynamic styling
+              "inline-flex items-center justify-center gap-2 transition-all w-full sm:w-auto h-11 sm:h-10",
+              variant === "danger" ? dangerBtn :
+                variant === "success" ? "rounded-xl bg-green-500 hover:bg-green-600 text-white shadow-lg shadow-green-500/20" :
+                  genericBtn
             )}
           >
             {isLoading && <Loader2 className="h-4 w-4 animate-spin" />}

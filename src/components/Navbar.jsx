@@ -10,17 +10,18 @@ import {
   FaTimes,
   FaSignInAlt,
   FaTachometerAlt,
-  FaSignOutAlt, // ✅ NEW
+
 } from "react-icons/fa";
 import { MobileNavLink, NavLink } from "./NavLink";
 import { useAuth } from "@/contexts/AuthProvider";
-import { useRouter } from "next/navigation";
-import { toast } from "sonner";
+import LogoutBtn from "./auth/LogoutBtn";
+import Link from "next/link";
+import { LayoutDashboard } from "lucide-react";
+import { motion } from "framer-motion";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
-  const { user, logout } = useAuth(); // ✅ logout
-  const router = useRouter();
+  const { user } = useAuth();
 
   const links = [
     { name: "home", icon: <FaHome /> },
@@ -30,22 +31,15 @@ const Navbar = () => {
     { name: "contact", icon: <FaEnvelope /> },
   ];
 
-  /* ---------------- LOGOUT HANDLER ---------------- */
-  const handleLogout = async () => {
-    try {
-      await logout();
-      toast.success("Logged out successfully");
-      router.replace("/");
-    } catch (err) {
-      toast.error("Failed to log out");
-    }
-  };
+
 
   return (
     <header className="sticky top-0 left-0 w-full z-100 py-5 px-8 flex justify-between items-center bg-white/10 backdrop-blur-md border-b border-white/20 shadow-lg">
       {/* Logo */}
       <div className="text-3xl font-bold text-purple-300 drop-shadow-md">
-        Ishan Rastogi
+        <Link href="/">
+          Ishan Rastogi
+        </Link>
       </div>
 
       {/* Desktop Menu */}
@@ -65,38 +59,33 @@ const Navbar = () => {
         {user ? (
           <>
             {/* Dashboard */}
-            <a
-              href="/admin/dashboard"
-              className="
-                px-4 py-2 rounded-xl text-purple-300 font-semibold
-                border border-purple-400/40 bg-white/5 backdrop-blur-xl
-                hover:bg-purple-500/20 hover:border-purple-400
-                transition-all duration-300 active:scale-95
-                flex items-center gap-2
-              "
-            >
-              <FaTachometerAlt />
-              Dashboard
-            </a>
+            <Link href="/admin/dashboard">
+              <motion.a
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="
+          relative overflow-hidden flex items-center gap-2.5 px-5 py-2
+          rounded-xl font-bold text-sm tracking-tight
+          text-purple-300 border border-purple-500/20 
+          bg-white/[0.03] backdrop-blur-md
+          hover:bg-purple-500/10 hover:border-purple-500/50 
+          hover:text-purple-100 shadow-lg shadow-purple-500/5
+          transition-all duration-300 group
+        "
+              >
+                {/* Subtle background glow effect on hover */}
+                <div className="absolute inset-0 bg-gradient-to-r from-purple-500/0 via-purple-500/5 to-purple-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-            {/* Logout */}
-            <button
-              onClick={handleLogout}
-              className="
-                px-4 py-2 rounded-xl font-semibold
-                text-red-300 border border-red-400/40
-                bg-white/5 backdrop-blur-xl
-                hover:bg-red-500/20 hover:border-red-400
-                transition-all duration-300 active:scale-95
-                flex items-center gap-2
-              "
-            >
-              <FaSignOutAlt />
-              Logout
-            </button>
+                <LayoutDashboard className="w-4 h-4 text-purple-400 group-hover:rotate-3 transition-transform" />
+
+                <span className="relative z-10">Dashboard</span>
+              </motion.a>
+            </Link>
+
+            <LogoutBtn />
           </>
         ) : (
-          <a
+          <Link
             href="/auth"
             className="
               px-4 py-2 rounded-xl text-purple-300 font-semibold
@@ -108,7 +97,7 @@ const Navbar = () => {
           >
             <FaSignInAlt />
             Sign In
-          </a>
+          </Link>
         )}
       </div>
 
@@ -142,27 +131,14 @@ const Navbar = () => {
                 href="/admin/dashboard"
                 onClick={() => setOpen(false)}
               >
-                <FaTachometerAlt className="text-purple-300 text-xl" />
+                <LayoutDashboard className="text-purple-300 text-xl" />
                 Dashboard
               </MobileNavLink>
 
-              <button
-                onClick={() => {
-                  setOpen(false);
-                  handleLogout();
-                }}
-                className="
-                  flex items-center gap-3 text-left
-                  text-red-300 hover:text-red-200
-                  transition-colors
-                "
-              >
-                <FaSignOutAlt className="text-xl" />
-                Logout
-              </button>
+              <LogoutBtn />
             </>
           ) : (
-            <MobileNavLink href="/admin/sign-in" onClick={() => setOpen(false)}>
+            <MobileNavLink href="/auth" onClick={() => setOpen(false)}>
               <FaSignInAlt className="text-purple-300 text-xl" />
               Sign In
             </MobileNavLink>

@@ -54,11 +54,11 @@ export default function Sidebar() {
             </p>
           </div>
           <button
-            className={cn(genericBtn, "lg:hidden")}
+            className={cn(genericBtn, "lg:hidden h-10 w-10 p-0 rounded-full flex items-center justify-center")}
             onClick={() => setSidebarOpen(false)}
             aria-label="Close sidebar"
           >
-            <X size={20} />
+            <X size={24} />
           </button>
         </div>
 
@@ -72,9 +72,9 @@ export default function Sidebar() {
                 key={name}
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={cn(genericBtn, "flex items-start gap-3")}
+                className={cn(genericBtn, "flex items-start gap-4 py-3 px-4 min-h-[48px] text-base")} // Increased target and text size
               >
-                <Icon className="h-4 w-4" aria-hidden="true" />
+                <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
                 {name}
               </Link>
             );

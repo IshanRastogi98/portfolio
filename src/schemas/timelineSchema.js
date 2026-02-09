@@ -36,6 +36,7 @@ export const TimelineSchema = z.object({
             "job",
             "freelance",
             "research",
+            'member',
             "other",
         ]),
         label: z.string().min(1, "Timeline label required"),

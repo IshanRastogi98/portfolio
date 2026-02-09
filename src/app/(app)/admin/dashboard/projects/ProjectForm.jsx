@@ -104,28 +104,28 @@ const ProjectForm = ({ initialData, onCancel, onSaved }) => {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col h-full bg-[#0f1115]">
       {/* Header */}
-      <div className="flex-none p-6 border-b border-white/5 flex items-center  justify-between bg-[#0f1115] z-10">
-        <div>
-          <h2 className="text-xl font-bold text-white">
+      <div className="flex-none p-6 border-b border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 bg-[#0f1115] z-10 sticky top-0">
+        <div className="text-center sm:text-left">
+          <h2 className="text-xl font-bold bg-clip-text text-transparent bg-linear-to-r from-purple-200 to-indigo-200">
             {initialData ? "Edit Project" : "New Project"}
           </h2>
-          <p className="text-sm text-zinc-500">
-            {initialData ? `Updating ${initialData.title}` : "Create a new portfolio item"}
+          <p className="text-sm text-zinc-500 mt-1">
+            {initialData ? `Updating portfolio item` : "Create a new portfolio item"}
           </p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex w-full sm:w-auto gap-3">
           <button
             type="button"
             onClick={onCancel}
             disabled={isSubmitting || isLoading}
-            className="px-4 py-2 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition-colors"
+            className="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition-colors border border-white/5 active:scale-95 touch-manipulation"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={isSubmitting || isLoading}
-            className="flex items-center gap-2 px-6 py-2 rounded-xl text-sm font-bold bg-linear-to-r from-purple-600 to-indigo-600 text-white hover:shadow-lg hover:shadow-purple-500/20 transition-all disabled:opacity-50"
+            className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-bold bg-linear-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white shadow-lg shadow-purple-500/20 transition-all disabled:opacity-50 active:scale-95 touch-manipulation"
           >
             {(isSubmitting || isLoading) ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -238,7 +238,6 @@ const ProjectForm = ({ initialData, onCancel, onSaved }) => {
                 control={control}
                 name="cover_image"
                 render={({ field }) => {
-                  console.log("live errors", errors)
                   return (
                     <ImageUploader
                       value={field.value?.url}

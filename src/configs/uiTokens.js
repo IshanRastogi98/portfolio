@@ -21,7 +21,7 @@ export const inputBox = `w-full
     bg-white/70 dark:bg-zinc-900/60
     border border-black/10 dark:border-white/10
     px-4 py-3
-    text-sm
+    text-base md:text-sm
     placeholder:text-zinc-400
     focus:outline-none
     focus:ring-2 focus:ring-indigo-500
@@ -33,6 +33,8 @@ export const genericBtn = `
   rounded-xl
   px-4 py-2
   text-sm font-medium
+  min-h-[44px] sm:min-h-[40px]
+  touch-manipulation
 
   bg-white/60 dark:bg-zinc-900/60
   backdrop-blur
@@ -66,6 +68,8 @@ export const primaryBtn = `
   rounded-xl
   px-4 py-2
   text-sm font-medium
+  min-h-[44px] sm:min-h-[40px]
+  touch-manipulation
 
   bg-indigo-600 dark:bg-indigo-500
   text-white
@@ -96,6 +100,8 @@ export const dangerBtn = `
   rounded-xl
   px-4 py-2
   text-sm font-medium
+  min-h-[44px] sm:min-h-[40px]
+  touch-manipulation
 
   bg-red-600 dark:bg-red-500
   text-white

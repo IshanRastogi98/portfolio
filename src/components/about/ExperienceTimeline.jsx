@@ -21,9 +21,8 @@ const ExperienceCard = ({ item, i }) => {
     <div
       ref={ref}
       key={i}
-      className={`relative flex flex-col md:flex-row gap-16 ${
-        i % 2 === 0 ? "md:flex-row-reverse" : ""
-      }`}
+      className={`relative flex flex-col md:flex-row gap-16 ${i % 2 === 0 ? "md:flex-row-reverse" : ""
+        }`}
     >
       {/* Timeline Dot */}
       <div
@@ -62,7 +61,7 @@ const ExperienceCard = ({ item, i }) => {
             {startDate} – {endDate}
           </span>
           <span className="text-[10px] uppercase tracking-wider px-2 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300">
-            {item.timeline.type}
+            {item?.timeline?.type}
           </span>
         </div>
 
@@ -114,9 +113,8 @@ const ExperienceTimeline = ({ experienceData = [] }) => {
   const sectionRef = useRef(null);
   useReveal(sectionRef);
 
-  // Fallback if no data is passed (or use this as the example usage)
   const dataToRender =
-    experienceData.length > 0 ? experienceData : MOCK_EXPERIENCE;
+    experienceData.length > 0 ? experienceData.sort((a, b) => a.timeline.order - b.timeline.order || new Date(a.start_date) - new Date(b.start_date)) : [];
 
   return (
     <section
@@ -151,46 +149,3 @@ const ExperienceTimeline = ({ experienceData = [] }) => {
 
 export default ExperienceTimeline;
 
-// --- Mock Data matching your Schema for preview ---
-const MOCK_EXPERIENCE = [
-  {
-    company: "CDAC",
-    role: "Software Engineering Intern",
-    location: "Noida, India",
-    start_date: "2024-06",
-    end_date: "2024-08",
-    is_current: false,
-    description:
-      "Collaborated with the R&D team to optimize backend services and implement strict access control protocols for government-grade software.",
-    highlights: [
-      "Designed secure REST APIs using Node.js/Express",
-      "Implemented JWT authentication flows",
-      "Optimized MongoDB queries reducing latency by 20%",
-    ],
-    tech_stack: ["Node.js", "MongoDB", "JWT", "Express"],
-    timeline: {
-      order: 1,
-      type: "internship",
-      label: "Summer 2024",
-    },
-  },
-  {
-    company: "TechNova Solutions",
-    role: "Full Stack Developer",
-    location: "Remote",
-    start_date: "2024-09",
-    is_current: true,
-    description:
-      "Leading the frontend architecture migration to Next.js 14 while maintaining legacy backend systems.",
-    highlights: [
-      "Built a component library using Tailwind CSS",
-      "Integrated Stripe for payment processing",
-    ],
-    tech_stack: ["Next.js", "TypeScript", "Tailwind", "PostgreSQL"],
-    timeline: {
-      order: 2,
-      type: "job",
-      label: "Current",
-    },
-  },
-];

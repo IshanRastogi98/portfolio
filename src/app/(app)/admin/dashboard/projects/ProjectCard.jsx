@@ -4,10 +4,12 @@ import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { canUseTilt } from "@/helpers/cardTiltHandler";
+import { usePointerType } from "@/hooks/usePointerType";
 
 export default function ProjectCard({ project, onEdit, onDelete }) {
   // Parsing status
   const isPublished = project.status === "published";
+  const { isTouch } = usePointerType();
 
   return (
     <motion.div
@@ -16,6 +18,7 @@ export default function ProjectCard({ project, onEdit, onDelete }) {
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.9 }}
       whileHover={{ y: -4 }}
+      whileTap={{ scale: 0.98 }}
       transition={{ duration: 0.2 }}
       onClick={() => onEdit(project)}
     >
@@ -49,25 +52,51 @@ export default function ProjectCard({ project, onEdit, onDelete }) {
             </span>
           </div>
 
-          {/* Quick Actions Overlay (Visible on Hover) */}
-          <div className="absolute inset-0 bg-black/60 opacity-70 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3 backdrop-blur-[2px]"
+          {/* Quick Actions Overlay (Visible on Hover or Touch) */}
+          <div hidden={isTouch} className="absolute z-20 inset-0 bg-black/60 opacity-0 group-hover:opacity-100 focus-within:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4 backdrop-blur-[2px] touch-none"
             style={{
               pointerEvents: canUseTilt() ? "auto" : "none",
             }}
           >
             <button
-              onClick={(e) => { e.stopPropagation(); onEdit(); }}
-              className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors shadow-2xl"
+              onClick={(e) => { e.stopPropagation(); onEdit(project); }}
+              className="p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors shadow-2xl backdrop-blur-md active:scale-95"
               title="Edit Project"
+              aria-label="Edit Project"
             >
-              <Pencil className="h-5 w-5" />
+              <Pencil className="h-6 w-6" />
             </button>
             <button
-              onClick={(e) => { e.stopPropagation(); onDelete(); }}
-              className="p-2 rounded-full bg-red-600/10 hover:bg-red-600/20 text-red-500 transition-colors shadow-2xl"
+              onClick={(e) => { e.stopPropagation(); onDelete(project); }}
+              className="p-3 rounded-full bg-red-600/10 hover:bg-red-600/20 text-red-500 transition-colors shadow-2xl backdrop-blur-md active:scale-95"
               title="Delete Project"
+              aria-label="Delete Project"
             >
-              <Trash2 className="h-5 w-5" />
+              <Trash2 className="h-6 w-6" />
+            </button>
+          </div>
+
+          {/* Mobile-only visible actions (fallback if hover doesn't work well) - Actually above tweaks should handle it if user taps card. 
+              But for better UX, let's keep them always visible on very small screens if we wanted. 
+              However, the 'group-hover' might not trigger on simple tap on some mobile browsers without :focus. 
+              Let's add 'focus-within' and also make opacity 100 on standard mobile breakpoint if needed. 
+              Actually, for mobile, it's better to show them always or have a dedicated menu. 
+              Let's try: opacity-100 lg:opacity-0 lg:group-hover:opacity-100
+          */}
+          <div hidden={!isTouch} className="absolute  bg-black/50 rounded-full top-3 right-3 lg:hidden z-30 flex gap-2">
+            <button
+              onClick={(e) => { e.stopPropagation(); onEdit(project); }}
+              className="p-2 rounded-full bg-black/40 text-white backdrop-blur-md border border-white/10"
+            >
+              <Pencil className="w-4 h-4" />
+            </button>
+            <button
+              onClick={(e) => { e.stopPropagation(); onDelete(project); }}
+              className="p-2 rounded-full bg-red-600/15 hover:bg-red-600/20 text-red-500 transition-colors shadow-2xl backdrop-blur-md active:scale-95"
+              title="Delete Project"
+              aria-label="Delete Project"
+            >
+              <Trash2 className="w-4 h-4" />
             </button>
           </div>
         </div>

@@ -5,7 +5,7 @@ import { Plus } from "lucide-react";
 import ProjectCard from "./ProjectCard";
 import ProjectDialog from "./ProjectDialog";
 import { AnimatePresence, motion } from "framer-motion";
-import GenericConfirmDialog from "../ConfirmDeleteDialog";
+import GenericConfirmDialog from "../GenericConfirmDialog";
 import { toast } from "sonner";
 import { deleteProject } from "@/lib/firestore/write/projects";
 import DashboardHeader from "@/components/admin/DashboardHeader";
@@ -41,6 +41,7 @@ export default function ProjectsClient({ projectsFetched }) {
       <DashboardHeader
         title="Projects"
         description="Manage your portfolio projects. Showcase your best work to the world."
+        backUrl="/admin/dashboard"
       >
         <motion.button
           whileHover={{ scale: 1.02 }}

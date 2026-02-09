@@ -1,33 +1,112 @@
+import { getProjects } from "@/lib/firestore/projects";
+import { getSkills } from "@/lib/firestore/skills";
+import { db } from "@/lib/firestore/firestore";
+import { collection, getCountFromServer } from "firebase/firestore";
+import ProtectedRoute from "@/components/ProtectedRoute";
+import DashboardHeader from "@/components/admin/DashboardHeader";
+import DashboardNavCard from "@/components/admin/DashboardNavCard";
 import AdminApplicationsPanel from "@/components/admin/AdminApplicationsPanel";
-import AdminShell from "./AdminShell";
+import { FolderKanban, BrainCircuit, History, User } from "lucide-react";
+import { redirect } from "next/dist/server/api-utils";
+import RefreshBtn from "@/components/admin/RefreshBtn";
 
-export default function AdminHome() {
+export const dynamic = 'force-dynamic';
+
+export default async function AdminDashboardPage() {
+
+  // 1. Fetch summary data
+  const projects = await getProjects().catch(() => []);
+
+  // Skills returns an object { category_id: [skills...], ... }
+  const skillsData = await getSkills().catch(() => ({}));
+  const totalSkills = Object.values(skillsData).flat().length;
+
+  // Fetch timeline count
+  let timelineCount = 0;
+  try {
+    const timelineColl = collection(db, "portfolio", "profile", "timeline");
+    const snapshot = await getCountFromServer(timelineColl);
+    timelineCount = snapshot.data().count;
+  } catch (error) {
+    console.error("Failed to fetch timeline count:", error);
+  }
+
+
+
+
+
+  const navItems = [
+    {
+      title: "Projects",
+      description: "Manage your portfolio projects, case studies, and featured work.",
+      icon: FolderKanban,
+      href: "/admin/dashboard/projects",
+      stats: `${projects.length} Projects`,
+      actionLabel: "View Projects",
+    },
+    {
+      title: "Skills",
+      description: "Organize technical skills, categories, and proficiency levels.",
+      icon: BrainCircuit,
+      href: "/admin/dashboard/skills",
+      stats: `${totalSkills} Skills`,
+      actionLabel: "Manage Skills",
+    },
+    {
+      title: "Timeline",
+      description: "Update your career journey, education, and key milestones.",
+      icon: History,
+      href: "/admin/dashboard/timeline",
+      title: "Timeline",
+      description: "Update your career journey, education, and key milestones.",
+      icon: History,
+      href: "/admin/dashboard/timeline",
+      stats: `${timelineCount} Entries`,
+      actionLabel: "Update Timeline",
+    },
+    {
+      title: "Profile",
+      description: "Edit personal details, bio, contact info, and resume.",
+      icon: User,
+      href: "/admin/dashboard/profile",
+      stats: "Personal Info",
+      actionLabel: "Edit Profile",
+    },
+  ];
+
   return (
-    <AdminShell>
-      <section className="space-y-6">
-        <h2 className="text-2xl font-bold">Welcome back 👋</h2>
+    <ProtectedRoute allowedRoles={["admin", "master"]}>
+      <div className="min-h-screen bg-[#0b0d12] text-white">
+        {/* Ambient Glow background */}
+        <div className="pointer-events-none fixed -top-20 left-1/2 -translate-x-1/2 w-[500px] h-[500px] rounded-full bg-purple-600/10 blur-[150px]" />
+        <div className="pointer-events-none fixed bottom-0 right-0 w-[400px] h-[400px] rounded-full bg-indigo-600/5 blur-[120px]" />
 
-        <p className="text-zinc-500 max-w-xl">
-          Use the sidebar to manage your portfolio content.
-        </p>
+        <section className="relative z-10 max-w-7xl mx-auto px-6 py-12">
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <StatCard title="Profile" desc="Social links & bio" />
-          <StatCard title="Skills" desc="Tech stack" />
-          <StatCard title="Projects" desc="Portfolio items" />
-        </div>
-        {/* MASTER ONLY */}
-        <AdminApplicationsPanel />
-      </section>
-    </AdminShell>
-  );
-}
+          <DashboardHeader
+            title="Admin Dashboard"
+            description="Welcome back. Select a module to manage your portfolio content."
+            logoutAllowed={true}
+            actionLabel="Back to Home"
+            actionHref="/"
+          >
+            <RefreshBtn />
+          </DashboardHeader>
 
-function StatCard({ title, desc }) {
-  return (
-    <div className="rounded-2xl bg-white/60 dark:bg-zinc-900/60 backdrop-blur border border-black/10 dark:border-white/10 p-6">
-      <h3 className="font-semibold">{title}</h3>
-      <p className="text-sm text-zinc-500 mt-1">{desc}</p>
-    </div>
+
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {navItems.map((item, index) => (
+              <DashboardNavCard
+                key={item.title}
+                {...item}
+              />
+            ))}
+          </div>
+
+          <AdminApplicationsPanel />
+        </section>
+      </div>
+    </ProtectedRoute>
   );
 }

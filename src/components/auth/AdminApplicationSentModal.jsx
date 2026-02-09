@@ -88,7 +88,7 @@ export function AdminApplicationSentModal({ open, onClose }) {
     try {
       await logout();
       onClose();
-      router.push("/admin/sign-in");
+      router.push("/auth");
     } catch (error) {
       if (process.env.NODE_ENV === "development") {
         console.error("[AdminApplication] logout error:", error);

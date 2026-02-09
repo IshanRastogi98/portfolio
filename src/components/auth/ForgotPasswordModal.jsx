@@ -4,14 +4,11 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ForgotPasswordSchema } from "@/schemas/authSchema";
-import { z } from "zod";
-import { sendPasswordResetEmail } from "firebase/auth";
 import { toast } from "sonner";
-import { AuthModal } from "../AuthModal";
-import { auth } from "@/lib/firebase/firebase";
 import { useAuth } from "@/contexts/AuthProvider";
 import { useState } from "react";
 import Loader from "../Loader";
+import { AuthModal } from "../AuthModal";
 
 export function ForgotPasswordModal({ open, onClose }) {
   const {
