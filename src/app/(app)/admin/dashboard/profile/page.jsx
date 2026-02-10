@@ -1,6 +1,9 @@
 import { getProfile } from "@/lib/firestore/profile";
 import ProfileForm from "./ProfileForm";
 import DashboardHeader from "@/components/admin/DashboardHeader";
+import { seoConfig } from "@/configs/metadata";
+
+export const metadata = seoConfig.routes["/admin/dashboard/profile"];
 
 export default async function ProfilePage() {
   const profile = await getProfile();

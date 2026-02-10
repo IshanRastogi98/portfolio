@@ -1,6 +1,8 @@
 import { getHomeSpecificData, getProfile } from "@/lib/firestore/profile";
 import HomeClient from "./HomeClient";
-import { redirect } from "next/navigation";
+import { seoConfig } from "@/configs/metadata";
+
+export const metadata = seoConfig.routes["/"];
 
 export default async function AboutPage() {
   let data;

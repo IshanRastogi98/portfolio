@@ -1,5 +1,8 @@
 import { getSkills } from "@/lib/firestore/skills";
 import SkillsForm from "./SkillsForm";
+import { seoConfig } from "@/configs/metadata";
+
+export const metadata = seoConfig.routes["/admin/dashboard/skills"];
 
 export default async function SkillsPage() {
   const skills = await getSkills();

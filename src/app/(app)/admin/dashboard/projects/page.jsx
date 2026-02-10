@@ -1,5 +1,8 @@
 import { getProjects } from "@/lib/firestore/projects";
 import ProjectsClient from "./ProjectsClient";
+import { seoConfig } from "@/configs/metadata";
+
+export const metadata = seoConfig.routes["/admin/dashboard/projects"];
 
 export default async function Page() {
   const projectsFetched = await getProjects();

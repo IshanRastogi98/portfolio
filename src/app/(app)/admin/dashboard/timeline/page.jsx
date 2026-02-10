@@ -1,8 +1,9 @@
 import { db, serializeFirestoreDoc } from "@/lib/firestore/firestore";
 import { collection, getDocs, orderBy, query } from "firebase/firestore";
 import TimelineClient from "./TimelineClient";
+import { seoConfig } from "@/configs/metadata";
 
-export const dynamic = "force-dynamic";
+export const metadata = seoConfig.routes["/admin/dashboard/timeline"];
 
 export default async function TimelineAdminPage() {
   const q = query(

@@ -7,8 +7,10 @@ import DashboardHeader from "@/components/admin/DashboardHeader";
 import DashboardNavCard from "@/components/admin/DashboardNavCard";
 import AdminApplicationsPanel from "@/components/admin/AdminApplicationsPanel";
 import { FolderKanban, BrainCircuit, History, User } from "lucide-react";
-import { redirect } from "next/dist/server/api-utils";
 import RefreshBtn from "@/components/admin/RefreshBtn";
+import { seoConfig } from "@/configs/metadata";
+
+export const metadata = seoConfig.routes["/admin/dashboard"];
 
 export const dynamic = 'force-dynamic';
 
