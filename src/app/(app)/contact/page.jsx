@@ -5,6 +5,8 @@ import { seoConfig } from "@/configs/metadata";
 
 export const metadata = seoConfig.routes["/contact"];
 
+export const revalidate = 604800;
+
 const ContactPage = async () => {
   const profile = await getProfile();
   return <ContactClient profile={profile} />;

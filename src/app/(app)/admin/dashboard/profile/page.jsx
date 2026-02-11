@@ -5,6 +5,8 @@ import { seoConfig } from "@/configs/metadata";
 
 export const metadata = seoConfig.routes["/admin/dashboard/profile"];
 
+export const dynamic = "force-dynamic";
+
 export default async function ProfilePage() {
   const profile = await getProfile();
   return (

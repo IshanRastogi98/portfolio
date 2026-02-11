@@ -5,6 +5,8 @@ import { seoConfig } from "@/configs/metadata";
 
 export const metadata = seoConfig.routes["/skills"];
 
+export const revalidate = 30;
+
 const SkillsPage = async () => {
   const skillsData = await getSkills();
 

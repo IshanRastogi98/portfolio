@@ -4,6 +4,8 @@ import { seoConfig } from "@/configs/metadata";
 
 export const metadata = seoConfig.routes["/projects"];
 
+export const revalidate = 30;
+
 export default async function ProjectsPage() {
   const projects = await getProjects();
 

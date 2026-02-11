@@ -4,6 +4,8 @@ import { seoConfig } from "@/configs/metadata";
 
 export const metadata = seoConfig.routes["/admin/dashboard/skills"];
 
+export const dynamic = "force-dynamic";
+
 export default async function SkillsPage() {
   const skills = await getSkills();
 

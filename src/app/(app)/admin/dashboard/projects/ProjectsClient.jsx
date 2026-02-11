@@ -7,7 +7,7 @@ import ProjectDialog from "./ProjectDialog";
 import { AnimatePresence, motion } from "framer-motion";
 import GenericConfirmDialog from "../GenericConfirmDialog";
 import { toast } from "sonner";
-import { deleteProject } from "@/lib/firestore/write/projects";
+import { deleteProject, updateProject } from "@/lib/firestore/write/projects";
 import DashboardHeader from "@/components/admin/DashboardHeader";
 
 export default function ProjectsClient({ projectsFetched }) {
@@ -16,6 +16,26 @@ export default function ProjectsClient({ projectsFetched }) {
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);
+
+
+  const handleSave = async (updated) => {
+    // optimistic ui
+    const previousProjects = [...projects];
+    setProjects((prev) =>
+      editing
+        ? prev.map((p) => (p.id === updated.id ? updated : p))
+        : [updated, ...prev]
+    );
+
+    try {
+      await updateProject(updated);
+      toast.success("Project saved successfully");
+    } catch (error) {
+      // revert
+      setProjects(previousProjects);
+      toast.error(error?.message || "Failed to save Project");
+    }
+  };
 
   const handleDelete = async (data) => {
     setIsDeleting(true);
@@ -93,13 +113,7 @@ export default function ProjectsClient({ projectsFetched }) {
             open={open}
             onClose={() => setOpen(false)}
             project={editing}
-            onSaved={(updated) => {
-              setProjects((prev) =>
-                editing
-                  ? prev.map((p) => (p.id === updated.id ? updated : p))
-                  : [updated, ...prev]
-              );
-            }}
+            onSaved={(updated) => handleSave(updated)}
           />
         )}
       </AnimatePresence>

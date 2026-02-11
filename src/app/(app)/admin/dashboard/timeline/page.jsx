@@ -5,6 +5,8 @@ import { seoConfig } from "@/configs/metadata";
 
 export const metadata = seoConfig.routes["/admin/dashboard/timeline"];
 
+export const dynamic = "force-dynamic";
+
 export default async function TimelineAdminPage() {
   const q = query(
     collection(db, "portfolio", "profile", "timeline"),

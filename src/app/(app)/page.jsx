@@ -4,7 +4,9 @@ import { seoConfig } from "@/configs/metadata";
 
 export const metadata = seoConfig.routes["/"];
 
-export default async function AboutPage() {
+export const revalidate = 3600;
+
+export default async function HomePage() {
   let data;
   try {
     data = await getHomeSpecificData(); // direct fetch

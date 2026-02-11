@@ -68,11 +68,13 @@ const Navbar = () => {
                   "relative overflow-hidden flex items-center gap-2.5 px-5 py-2",
                   "rounded-xl font-bold text-sm tracking-tight",
                   "text-purple-300 border border-purple-500/20",
-                  "bg-white/[0.03] backdrop-blur-md",
+                  "bg-slate-900/70",
                   "hover:bg-purple-500/10 hover:border-purple-500/50",
                   "hover:text-purple-100 shadow-lg shadow-purple-500/5",
-                  "transition-all duration-300 group"
+                  "transition-all duration-300 group",
+                  "transform-gpu will-change-transform"
                 )}
+
               >
                 {/* Subtle background glow effect on hover */}
                 <div className="absolute inset-0 bg-gradient-to-r from-purple-500/0 via-purple-500/5 to-purple-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -88,7 +90,7 @@ const Navbar = () => {
         ) : (
           <Link
             href="/auth"
-            className="px-4 py-2 rounded-xl text-purple-300 font-semibold border border-purple-400/40 bg-white/5 backdrop-blur-xl hover:bg-purple-500/20 hover:border-purple-400 transition-all duration-300 active:scale-95 flex items-center gap-2"
+            className="px-4 py-2 rounded-xl text-purple-300 font-semibold border border-purple-400/40 bg-white/5 hover:bg-purple-500/20 hover:border-purple-400 transition-all duration-300 active:scale-95 flex items-center gap-2"
           >
             <FaSignInAlt />
             Sign In

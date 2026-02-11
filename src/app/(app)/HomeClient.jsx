@@ -76,9 +76,9 @@ const HomeClient = ({ data }) => {
       <Navbar />
 
       {/* Decorative blurred blobs (pointer-events-none so they don't capture touches) */}
-      <div className="pointer-events-none absolute -top-24 -left-24 w-64 h-64 md:w-96 md:h-96 rounded-full bg-gradient-to-br from-purple-700/30 to-indigo-600/20 blur-2xl opacity-70"></div>
-      <div className="pointer-events-none absolute top-10 right-8 w-48 h-48 md:w-72 md:h-72 rounded-full bg-gradient-to-br from-sky-600/25 to-blue-400/18 blur-2xl opacity-60"></div>
-      <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-10 w-72 h-72 md:w-96 md:h-96 rounded-full bg-pink-600/18 blur-2xl opacity-50"></div>
+      <div className="pointer-events-none z-0 absolute -top-24 -left-24 w-64 h-64 md:w-96 md:h-96 rounded-full bg-gradient-to-br from-purple-700/30 to-indigo-600/20 blur-2xl opacity-70"></div>
+      <div className="pointer-events-none z-0 absolute top-10 right-8 w-48 h-48 md:w-72 md:h-72 rounded-full bg-gradient-to-br from-sky-600/25 to-blue-400/18 blur-2xl opacity-60"></div>
+      <div className="pointer-events-none z-0 absolute left-1/2 -translate-x-1/2 bottom-10 w-72 h-72 md:w-96 md:h-96 rounded-full bg-pink-600/18 blur-2xl opacity-50"></div>
 
       <section
         id="hero"
@@ -301,26 +301,6 @@ const HomeClient = ({ data }) => {
               </span>
             </Link>
 
-            {/* Secondary CTA – GitHub */}
-            <Link
-              href={profile?.git_hub || "https://github.com"}
-              className={cn(
-                "group inline-flex items-center gap-3",
-                "px-7 py-4 sm:px-9",
-                "rounded-full",
-                "bg-gradient-to-r from-blue-500 to-indigo-500",
-                "text-white font-semibold",
-                "shadow-[0_10px_30px_rgba(59,130,246,0.35)]",
-                "transition-all duration-300 ease-out",
-                "hover:shadow-[0_15px_45px_rgba(59,130,246,0.55)]",
-                "hover:-translate-y-0.5"
-              )}
-            >
-              View Profile
-              <span className="text-2xl transition-transform duration-300 group-hover:scale-110">
-                <FaLinkedin />
-              </span>
-            </Link>
 
             {/* Secondary CTA – GitHub */}
             <Link
