@@ -1,4 +1,5 @@
 "use client";
+import { cn } from "@/lib/utils";
 import { ArrowBigDownDash } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 
@@ -66,11 +67,11 @@ const AboutHero = ({ profile }) => {
           <img
             src={dpUrl}
             alt="Profile"
-            className={`
-                w-full h-full object-cover object-center
-                transition-all duration-1000 ease-out
-                ${dpLoaded ? "opacity-100 scale-100" : "opacity-0 scale-105"}
-            `}
+            className={cn(
+              "w-full h-full object-cover object-center",
+              "transition-all duration-1000 ease-out",
+              dpLoaded ? "opacity-100 scale-100" : "opacity-0 scale-105"
+            )}
             loading="eager"
           />
           {/* Gradient Overlay */}
@@ -85,21 +86,21 @@ const AboutHero = ({ profile }) => {
         ref={curveRef}
         // Positioned at bottom-[60px] (mobile) or bottom-[75px] (desktop)
         // This ensures it morphs "into" the navbar below it.
-        className="
-            absolute left-0 w-full z-20 pointer-events-none overflow-hidden origin-bottom
-            bottom-[-2px] md:bottom-[10px]
-            h-[20vh] md:h-[30vh]
-        "
+        className={cn(
+          "absolute left-0 w-full z-20 pointer-events-none overflow-hidden origin-bottom",
+          "bottom-[-2px] md:bottom-[10px]",
+          "h-[20vh] md:h-[30vh]"
+        )}
         style={{ willChange: "transform" }}
       >
         {/* The Giant Arc */}
         <div
-          className="
-              absolute top-0 left-1/2 -translate-x-1/2 
-              w-[300%] h-[500%]
-              bg-[#0b0f15] 
-              rounded-[100%] 
-          "
+          className={cn(
+            "absolute top-0 left-1/2 -translate-x-1/2",
+            "w-[300%] h-[500%]",
+            "bg-[#0b0f15]",
+            "rounded-[100%]"
+          )}
         />
       </div>
 
@@ -129,11 +130,11 @@ const AboutHero = ({ profile }) => {
         {/* Scroll CTA */}
         <button
           onClick={handleScrollClick}
-          className="
-            mt-16 md:mt-24 group flex flex-col items-center gap-3
-            text-sm text-gray-400 hover:text-white transition-colors duration-300
-            cursor-pointer
-          "
+          className={cn(
+            "mt-16 md:mt-24 group flex flex-col items-center gap-3",
+            "text-sm text-gray-400 hover:text-white transition-colors duration-300",
+            "cursor-pointer"
+          )}
           aria-label="Scroll to main content"
         >
           <div className="flex flex-col items-center gap-2 pointer-events-none">

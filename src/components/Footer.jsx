@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
 import { canUseTilt, handleBoxTilt, resetTilt } from "@/helpers/cardTiltHandler";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 
 const Footer = ({
   links = {
@@ -33,13 +34,13 @@ const Footer = ({
         variants={fadeUp}
         initial="hidden"
         whileInView="show"
-        className="
-          relative mx-auto w-full
-          bg-white/10 backdrop-blur-xl 
-          border border-white/20 shadow-2xl
-          rounded-2xl p-8 sm:p-10 
-          transition-transform duration-200 ease-out
-        "
+        className={cn(
+          "relative mx-auto w-full",
+          "bg-white/10 backdrop-blur-xl",
+          "border border-white/20 shadow-2xl",
+          "rounded-2xl p-8 sm:p-10",
+          "transition-transform duration-200 ease-out"
+        )}
       >
         {/* Top Section */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
@@ -64,11 +65,11 @@ const Footer = ({
           {/* Social Icons */}
           <motion.div
             whileHover={{ scale: 1.03 }}
-            className="
-              flex gap-5 p-4 rounded-2xl flex-wrap items-center justify-center
-              bg-white/10 border border-white/20 
-              backdrop-blur-lg shadow-lg
-            "
+            className={cn(
+              "flex gap-5 p-4 rounded-2xl flex-wrap items-center justify-center",
+              "bg-white/10 border border-white/20",
+              "backdrop-blur-lg shadow-lg"
+            )}
           >
             {/* Instagram */}
             <Link href={links.insta_url} target="_blank">

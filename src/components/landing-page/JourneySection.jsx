@@ -1,4 +1,5 @@
 "use client";
+import { cn } from "@/lib/utils";
 import { useReveal } from "@/hooks/useReveal";
 import React, { useRef } from "react";
 import SectionHeading from "../SectionHeading";
@@ -40,19 +41,21 @@ const Card = ({ item, i }) => {
     <div
       ref={ref}
       key={i}
-      className={`relative flex flex-col md:flex-row gap-6 ${i % 2 === 0 ? "md:flex-row-reverse" : ""
-        }`}
+      className={cn(
+        "relative flex flex-col md:flex-row gap-6",
+        i % 2 === 0 && "md:flex-row-reverse"
+      )}
     >
       {/* dot */}
       <div
-        className="
-                  absolute -left-6 md:left-1/2
-                  -translate-x-1/2
-                  w-4 h-4
-                  rounded-full
-                  bg-purple-400
-                  shadow-[0_0_20px_rgba(168,85,247,0.8)]
-                "
+        className={cn(
+          "absolute -left-6 md:left-1/2",
+          "-translate-x-1/2",
+          "w-4 h-4",
+          "rounded-full",
+          "bg-purple-400",
+          "shadow-[0_0_20px_rgba(168,85,247,0.8)]"
+        )}
       />
 
       {/* spacer */}
@@ -60,15 +63,15 @@ const Card = ({ item, i }) => {
 
       {/* card */}
       <div
-        className="
-                  relative
-                  md:w-1/2
-                  rounded-3xl
-                  bg-white/5 backdrop-blur-xl
-                  border border-white/10
-                  p-7 md:p-8
-                  shadow-[0_25px_60px_rgba(0,0,0,0.35)]
-                "
+        className={cn(
+          "relative",
+          "md:w-1/2",
+          "rounded-3xl",
+          "bg-white/5 backdrop-blur-xl",
+          "border border-white/10",
+          "p-7 md:p-8",
+          "shadow-[0_25px_60px_rgba(0,0,0,0.35)]"
+        )}
       >
         <span className="text-xs text-purple-300 font-medium">{item.year}</span>
 

@@ -11,7 +11,6 @@ import {
   onIdTokenChanged,
 } from "firebase/auth";
 import { auth } from "@/lib/firebase/firebase";
-import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 
 export const AuthContext = createContext();
@@ -175,7 +174,7 @@ export function AuthProvider({ children }) {
     // 3️⃣ Extract role from claims
     const role =
       tokenResult.claims?.role === "admin" ||
-      tokenResult.claims?.role === "master"
+        tokenResult.claims?.role === "master"
         ? tokenResult.claims.role
         : null;
 

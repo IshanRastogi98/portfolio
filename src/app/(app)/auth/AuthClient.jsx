@@ -13,7 +13,6 @@ import { SignInSchema, AdminSignUpSchema } from "@/schemas/authSchema";
 import Loader from "@/components/Loader";
 import { VerifyEmailModal } from "@/components/auth/VerifyEmailModal";
 import { AdminApplicationSentModal } from "@/components/auth/AdminApplicationSentModal";
-import { cn } from "@/lib/utils";
 import { ForgotPasswordModal } from "@/components/auth/ForgotPasswordModal";
 
 const AuthClient = () => {
@@ -56,7 +55,7 @@ const AuthClient = () => {
 
         toast.success("Authenticated successfully");
         router.replace("/");
-    }, [user, loading, router]);
+    }, [user]);
 
     /* ---------------- SUBMIT ---------------- */
     async function onSubmit(data) {
@@ -111,9 +110,9 @@ const AuthClient = () => {
             }
 
             // 3️⃣ Fully authorized → proceed
-            toast.success("Welcome Back", {
-                description: "Authenticated successfully...",
-            });
+            // toast.success("Welcome Back", {
+            //     description: "Authenticated successfully...",
+            // });
             router.replace("/");
         } catch (err) {
             if (process.env.NODE_ENV === "development") {

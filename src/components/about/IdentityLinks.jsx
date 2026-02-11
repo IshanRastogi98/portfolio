@@ -1,5 +1,6 @@
 "use client";
-import React, { useRef } from "react";
+import { cn } from "@/lib/utils";
+import { useRef } from "react";
 import { useReveal } from "@/hooks/useReveal";
 import SectionHeading from "../SectionHeading";
 import {
@@ -57,24 +58,24 @@ const AdaptiveLinkCard = ({ url, type, index }) => {
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className={`
-        group relative 
+      className={cn(
+        "group relative",
         /* Mobile Layout: Row, fixed height */
-        flex flex-row items-center 
-        w-full h-20 px-6 
-        
+        "flex flex-row items-center",
+        "w-full h-20 px-6",
+
         /* Desktop Layout: Square, Column */
-        md:flex-col md:justify-center md:w-48 md:h-48 md:px-0
-        
-        rounded-2xl md:rounded-[30px]
-        bg-white/5 backdrop-blur-xl
-        border border-white/10
-        transition-all duration-300 ease-out
-        hover:-translate-y-1 md:hover:-translate-y-3 
-        hover:shadow-lg
-        ${config.borderHover}
-        overflow-hidden
-      `}
+        "md:flex-col md:justify-center md:w-48 md:h-48 md:px-0",
+
+        "rounded-2xl md:rounded-[30px]",
+        "bg-white/5 backdrop-blur-xl",
+        "border border-white/10",
+        "transition-all duration-300 ease-out",
+        "hover:-translate-y-1 md:hover:-translate-y-3",
+        "hover:shadow-lg",
+        config.borderHover,
+        "overflow-hidden"
+      )}
     >
       {/* Background Hover Gradient */}
       <div
@@ -83,21 +84,21 @@ const AdaptiveLinkCard = ({ url, type, index }) => {
 
       {/* Icon */}
       <Icon
-        className={`
-            text-2xl md:text-5xl 
-            mr-4 md:mr-0 md:mb-4 
-            transition-colors duration-300 
-            ${config.colorClass}
-        `}
+        className={cn(
+          "text-2xl md:text-5xl",
+          "mr-4 md:mr-0 md:mb-4",
+          "transition-colors duration-300",
+          config.colorClass
+        )}
       />
 
       {/* Label */}
       <span
-        className={`
-            text-base md:text-lg font-medium 
-            transition-colors duration-300 
-            ${config.colorClass}
-        `}
+        className={cn(
+          "text-base md:text-lg font-medium",
+          "transition-colors duration-300",
+          config.colorClass
+        )}
       >
         {config.label}
       </span>
@@ -127,15 +128,15 @@ const MiniLinkPill = ({ url, platform, index }) => {
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className={`
-        group relative flex items-center justify-center gap-3
-        w-full sm:w-auto px-6 py-3
-        rounded-xl sm:rounded-full
-        bg-white/5 backdrop-blur-lg
-        border border-white/10
-        transition-all duration-300
-        hover:bg-white/10 hover:border-purple-500/30
-      `}
+      className={cn(
+        "group relative flex items-center justify-center gap-3",
+        "w-full sm:w-auto px-6 py-3",
+        "rounded-xl sm:rounded-full",
+        "bg-white/5 backdrop-blur-lg",
+        "border border-white/10",
+        "transition-all duration-300",
+        "hover:bg-white/10 hover:border-purple-500/30"
+      )}
     >
       <Icon className={`text-lg text-gray-400 group-hover:text-purple-300`} />
       <span className="text-sm font-medium text-gray-300 group-hover:text-white">
@@ -173,11 +174,11 @@ const IdentitySection = ({ links }) => {
         {/* 1. Main Links Container */}
         {hasMainLinks && (
           <div
-            className="
-            w-full grid grid-cols-1 gap-4 
-            md:flex md:justify-center md:items-center md:gap-12 lg:gap-16
-            md:h-[280px] /* Reserve height for orbit tilt */
-          "
+            className={cn(
+              "w-full grid grid-cols-1 gap-4",
+              "md:flex md:justify-center md:items-center md:gap-12 lg:gap-16",
+              "md:h-[280px]" /* Reserve height for orbit tilt */
+            )}
           >
             {/* Left Orbit (GitHub) */}
             <div className="md:mt-12 lg:mt-20 md:-rotate-6 md:hover:rotate-0 transition-transform duration-500">

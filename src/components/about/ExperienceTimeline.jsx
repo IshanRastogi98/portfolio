@@ -1,4 +1,5 @@
 "use client";
+import { cn } from "@/lib/utils";
 import { useReveal } from "@/hooks/useReveal";
 import React, { useRef } from "react";
 import SectionHeading from "../SectionHeading";
@@ -21,21 +22,23 @@ const ExperienceCard = ({ item, i }) => {
     <div
       ref={ref}
       key={i}
-      className={`relative flex flex-col md:flex-row gap-16 ${i % 2 === 0 ? "md:flex-row-reverse" : ""
-        }`}
+      className={cn(
+        "relative flex flex-col md:flex-row gap-16",
+        i % 2 === 0 && "md:flex-row-reverse"
+      )}
     >
       {/* Timeline Dot */}
       <div
-        className="
-          absolute -left-6 md:left-1/2
-          -translate-x-1/2
-          w-4 h-4
-          rounded-full
-          bg-purple-400
-          shadow-[0_0_20px_rgba(168,85,247,0.8)]
-          z-10
-          mt-1.5
-        "
+        className={cn(
+          "absolute -left-6 md:left-1/2",
+          "-translate-x-1/2",
+          "w-4 h-4",
+          "rounded-full",
+          "bg-purple-400",
+          "shadow-[0_0_20px_rgba(168,85,247,0.8)]",
+          "z-10",
+          "mt-1.5"
+        )}
       />
 
       {/* Spacer for alternating layout */}
@@ -43,17 +46,17 @@ const ExperienceCard = ({ item, i }) => {
 
       {/* Card Content */}
       <div
-        className="
-          relative
-          md:w-1/2
-          rounded-3xl
-          bg-white/5 backdrop-blur-xl
-          border border-white/10
-          p-7 md:p-8
-          shadow-[0_25px_60px_rgba(0,0,0,0.35)]
-          group
-          hover:border-purple-500/30 transition-colors duration-300
-        "
+        className={cn(
+          "relative",
+          "md:w-1/2",
+          "rounded-3xl",
+          "bg-white/5 backdrop-blur-xl",
+          "border border-white/10",
+          "p-7 md:p-8",
+          "shadow-[0_25px_60px_rgba(0,0,0,0.35)]",
+          "group",
+          "hover:border-purple-500/30 transition-colors duration-300"
+        )}
       >
         {/* Header: Date & Type Badge */}
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">

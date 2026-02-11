@@ -83,7 +83,7 @@ export default function ProfileForm({ profileFetched }) {
     }
   };
 
-  const cardStyle = "rounded-3xl bg-white/[0.02] backdrop-blur-md border border-white/5 p-8 transition-all hover:bg-white/[0.03]";
+  const cardStyle = "rounded-3xl bg-white/[0.02] backdrop-blur-md border border-white/5 px-4 py-6 transition-all hover:bg-white/[0.03]";
   const inputStyle = "w-full rounded-xl border border-white/10 bg-black/20 px-4 py-2.5 text-sm text-gray-200 outline-none focus:border-purple-500/50 transition-all placeholder:text-gray-600";
 
   return (
@@ -299,9 +299,9 @@ export default function ProfileForm({ profileFetched }) {
           </div>
         </section>
 
-        <section className={cn(cardStyle, "p-1")}>
-          <div className="p-7 pb-2"><h2 className="text-lg font-bold text-white">Full Story (Markdown)</h2></div>
-          <div className="px-6 pb-6">
+        <section className={cn(cardStyle, "p-0")}>
+          <div className="py-7 px-4 pb-2"><h2 className="text-lg font-bold text-white">Full Story (Markdown)</h2></div>
+          <div className="px-2 pb-6">
             <Controller
               name="about_generated_md"
               control={control}

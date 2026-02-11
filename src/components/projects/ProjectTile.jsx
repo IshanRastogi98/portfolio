@@ -1,4 +1,5 @@
 "use client";
+import { cn } from "@/lib/utils";
 import React, { useMemo, useRef } from "react";
 import { motion } from "framer-motion";
 import {
@@ -39,20 +40,22 @@ export default function ProjectTile({ project, onOpen, isDimmed }) {
     >
       <motion.button
         layoutId={`project-${project.id}`}
-        className={`
-            relative text-left rounded-3xl p-6 w-full
-            bg-white/5 border border-white/10
-            backdrop-blur-xl
-            transition-opacity
-            ${isDimmed ? "opacity-30" : "opacity-100"}
-            `}
+        className={cn(
+          "relative text-left rounded-3xl p-6 w-full",
+          "bg-white/5 border border-white/10",
+          "backdrop-blur-xl",
+          "transition-opacity",
+          isDimmed ? "opacity-30" : "opacity-100"
+        )}
         whileTap={{ scale: 0.98 }}
         onClick={onOpen}
       >
         <div
           data-depth="16"
           // Added: flex items-center justify-center (to center the icon)
-          className={`w-12 h-12 rounded-lg mb-4 shadow-lg flex items-center justify-center`}
+          className={cn(
+            "w-12 h-12 rounded-lg mb-4 shadow-lg flex items-center justify-center"
+          )}
           style={{
             backgroundImage: generateSoftGradient(project.color),
           }}

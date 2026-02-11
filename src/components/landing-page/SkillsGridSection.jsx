@@ -2,6 +2,7 @@
 import { useReveal } from "@/hooks/useReveal";
 import { useRevealChildren } from "@/hooks/useRevealChildren";
 import { useRef } from "react";
+import { cn } from "@/lib/utils";
 
 import SectionHeading from "../SectionHeading";
 import { SKILL_GROUPS } from "@/configs/data";
@@ -14,16 +15,16 @@ const Card = ({ group }) => {
     <div
       ref={ref}
       key={group.title}
-      className="
-              relative
-              rounded-3xl
-              bg-white/5 backdrop-blur-xl
-              border border-white/10
-              p-8
-              shadow-[0_25px_60px_rgba(0,0,0,0.35)]
-              transition-all duration-300
-              hover:border-white/20
-            "
+      className={cn(
+        "relative",
+        "rounded-3xl",
+        "bg-white/5 backdrop-blur-xl",
+        "border border-white/10",
+        "p-8",
+        "shadow-[0_25px_60px_rgba(0,0,0,0.35)]",
+        "transition-all duration-300",
+        "hover:border-white/20"
+      )}
     >
       {/* group title */}
       <h3 className="text-lg md:text-xl font-semibold text-white mb-6">
@@ -35,22 +36,22 @@ const Card = ({ group }) => {
         {group.skills.map((skill) => (
           <div
             key={skill.name}
-            className="
-                    group flex items-center gap-4
-                    rounded-xl
-                    bg-white/5
-                    border border-white/10
-                    px-4 py-3
-                    transition-all duration-300
-                    hover:bg-white/10
-                  "
+            className={cn(
+              "group flex items-center gap-4",
+              "rounded-xl",
+              "bg-white/5",
+              "border border-white/10",
+              "px-4 py-3",
+              "transition-all duration-300",
+              "hover:bg-white/10"
+            )}
           >
             <span
-              className="
-                      text-xl text-purple-300
-                      transition-transform duration-300
-                      group-hover:scale-110
-                    "
+              className={cn(
+                "text-xl text-purple-300",
+                "transition-transform duration-300",
+                "group-hover:scale-110"
+              )}
             >
               {skill.icon}
             </span>
@@ -60,7 +61,7 @@ const Card = ({ group }) => {
           </div>
         ))}
       </div>
-    </div>
+    </div >
   );
 };
 const SkillsGridSection = () => {

@@ -3,6 +3,7 @@ import { useReveal } from "@/hooks/useReveal";
 import React, { useRef } from "react";
 import { FaLayerGroup, FaBrain, FaShieldAlt, FaBolt } from "react-icons/fa";
 import SectionHeading from "../SectionHeading";
+import { cn } from "@/lib/utils";
 
 const FEATURES = [
   {
@@ -49,45 +50,45 @@ const WhatIDoSection = () => {
 
       {/* Cards */}
       <div
-        className="
-          relative z-10
-          max-w-6xl mx-auto
-          grid grid-cols-1 sm:grid-cols-2
-          gap-6 md:gap-8
-        "
+        className={cn(
+          "relative z-10",
+          "max-w-6xl mx-auto",
+          "grid grid-cols-1 sm:grid-cols-2",
+          "gap-6 md:gap-8"
+        )}
       >
         {FEATURES.map((item, i) => (
           <div
             key={i}
-            className="
-              group relative
-              rounded-3xl
-              bg-white/5 backdrop-blur-xl
-              border border-white/10
-              p-7 md:p-8
-              shadow-[0_25px_60px_rgba(0,0,0,0.35)]
-              transition-all duration-300 ease-out
-              hover:-translate-y-1.5
-              hover:border-white/20
-            "
+            className={cn(
+              "group relative",
+              "rounded-3xl",
+              "bg-white/5 backdrop-blur-xl",
+              "border border-white/10",
+              "p-7 md:p-8",
+              "shadow-[0_25px_60px_rgba(0,0,0,0.35)]",
+              "transition-all duration-300 ease-out",
+              "hover:-translate-y-1.5",
+              "hover:border-white/20"
+            )}
           >
             {/* glow on hover */}
             <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-purple-500/10 to-indigo-500/10 opacity-0 group-hover:opacity-100 blur-xl transition-opacity" />
 
             {/* icon */}
             <div
-              className="
-                relative z-10
-                w-12 h-12 md:w-14 md:h-14
-                flex items-center justify-center
-                rounded-xl
-                bg-white/10
-                border border-white/15
-                text-purple-300 text-xl md:text-2xl
-                mb-6
-                transition-transform duration-300
-                group-hover:scale-110
-              "
+              className={cn(
+                "relative z-10",
+                "w-12 h-12 md:w-14 md:h-14",
+                "flex items-center justify-center",
+                "rounded-xl",
+                "bg-white/10",
+                "border border-white/15",
+                "text-purple-300 text-xl md:text-2xl",
+                "mb-6",
+                "transition-transform duration-300",
+                "group-hover:scale-110"
+              )}
             >
               {item.icon}
             </div>

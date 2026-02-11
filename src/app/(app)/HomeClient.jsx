@@ -39,6 +39,7 @@ import { ScrollSection } from "@/components/ScrollSection";
 import SectionHeading from "@/components/SectionHeading";
 import LeetCodeSection from "@/components/landing-page/LeetCodeSection";
 import ExperienceTimeline from "@/components/about/ExperienceTimeline";
+import { cn } from "@/lib/utils";
 
 const HomeClient = ({ data }) => {
   const profile = data;
@@ -149,11 +150,7 @@ const HomeClient = ({ data }) => {
           {marqueeSkills.concat(marqueeSkills).map((skill, index) => (
             <div
               key={index}
-              className="
-          flex items-center gap-2 px-5 py-2
-          bg-white/5 border border-white/10 backdrop-blur-xl
-          rounded-full shadow-md shadow-black/20 hover:bg-white/10 transition-colors
-        "
+              className="flex items-center gap-2 px-5 py-2 bg-white/5 border border-white/10 backdrop-blur-xl rounded-full shadow-md shadow-black/20 hover:bg-white/10 transition-colors"
             >
               <span className="text-xl md:text-2xl">{skill.icon}</span>
               <span className="text-gray-200">{skill.label}</span>
@@ -213,14 +210,14 @@ const HomeClient = ({ data }) => {
 
       {/* Final CTAs */}
       <section
-        className="
-    relative 
-    min-h-[calc(100vh-80px)]
-    flex items-center justify-center text-center
-    bg-cover bg-center bg-no-repeat
-    bg-fixed sm:bg-scroll
-    px-4
-  "
+        className={cn(
+          "relative",
+          "min-h-[calc(100vh-80px)]",
+          "flex items-center justify-center text-center",
+          "bg-cover bg-center bg-no-repeat",
+          "bg-fixed sm:bg-scroll",
+          "px-4"
+        )}
         style={{ backgroundImage: "url('/hero-bg.webp')" }}
       >
         {/* Soft atmospheric overlay */}
@@ -244,16 +241,16 @@ const HomeClient = ({ data }) => {
             perspective: "1400px",
             transformStyle: "preserve-3d",
           }}
-          className="
-      relative z-10 
-      w-full max-w-xl sm:max-w-2xl md:max-w-3xl
-      p-7 sm:p-10 md:p-12
-      rounded-3xl
-      bg-white/10 backdrop-blur-2xl
-      border border-white/20
-      shadow-[0_30px_80px_rgba(0,0,0,0.45)]
-      transition-transform duration-200 ease-out
-    "
+          className={cn(
+            "relative z-10 ",
+            "w-full max-w-xl sm:max-w-2xl md:max-w-3xl",
+            "p-7 sm:p-10 md:p-12",
+            "rounded-3xl",
+            "bg-white/10 backdrop-blur-2xl",
+            "border border-white/20",
+            "shadow-[0_30px_80px_rgba(0,0,0,0.45)]",
+            "transition-transform duration-200 ease-out"
+          )}
         >
           {/* Inner highlight */}
           <div className="absolute inset-0 rounded-3xl ring-1 ring-white/10 pointer-events-none" />
@@ -266,12 +263,12 @@ const HomeClient = ({ data }) => {
           {/* Subtext */}
           <p
             data-depth="9"
-            className="
-        text-base sm:text-lg md:text-xl
-        text-slate-200/90
-        mb-8 sm:mb-12
-        leading-relaxed
-      "
+            className={cn(
+              "text-base sm:text-lg md:text-xl",
+              "text-slate-200/90",
+              "mb-8 sm:mb-12",
+              "leading-relaxed"
+            )}
           >
             I’d be glad to hear from{" "}
             <span className="text-purple-300 font-semibold">you</span>
@@ -286,17 +283,17 @@ const HomeClient = ({ data }) => {
             {/* Primary CTA – LinkedIn */}
             <Link
               href={profile?.linked_in || "https://linkedin.com"}
-              className="
-          group inline-flex items-center gap-3
-          px-7 py-4 sm:px-9
-          rounded-full
-          bg-gradient-to-r from-blue-500 to-indigo-500
-          text-white font-semibold
-          shadow-[0_10px_30px_rgba(59,130,246,0.35)]
-          transition-all duration-300 ease-out
-          hover:shadow-[0_15px_45px_rgba(59,130,246,0.55)]
-          hover:-translate-y-0.5
-        "
+              className={cn(
+                "group inline-flex items-center gap-3",
+                "px-7 py-4 sm:px-9",
+                "rounded-full",
+                "bg-gradient-to-r from-blue-500 to-indigo-500",
+                "text-white font-semibold",
+                "shadow-[0_10px_30px_rgba(59,130,246,0.35)]",
+                "transition-all duration-300 ease-out",
+                "hover:shadow-[0_15px_45px_rgba(59,130,246,0.55)]",
+                "hover:-translate-y-0.5"
+              )}
             >
               View Profile
               <span className="text-2xl transition-transform duration-300 group-hover:scale-110">
@@ -307,18 +304,39 @@ const HomeClient = ({ data }) => {
             {/* Secondary CTA – GitHub */}
             <Link
               href={profile?.git_hub || "https://github.com"}
-              className="
-          group inline-flex items-center gap-3
-          px-7 py-3.5 sm:px-9
-          rounded-full
-          bg-white/10 backdrop-blur-md
-          border border-white/25
-          text-white font-semibold
-          shadow-[0_10px_30px_rgba(0,0,0,0.35)]
-          transition-all duration-300 ease-out
-          hover:bg-white/20
-          hover:-translate-y-0.5
-        "
+              className={cn(
+                "group inline-flex items-center gap-3",
+                "px-7 py-4 sm:px-9",
+                "rounded-full",
+                "bg-gradient-to-r from-blue-500 to-indigo-500",
+                "text-white font-semibold",
+                "shadow-[0_10px_30px_rgba(59,130,246,0.35)]",
+                "transition-all duration-300 ease-out",
+                "hover:shadow-[0_15px_45px_rgba(59,130,246,0.55)]",
+                "hover:-translate-y-0.5"
+              )}
+            >
+              View Profile
+              <span className="text-2xl transition-transform duration-300 group-hover:scale-110">
+                <FaLinkedin />
+              </span>
+            </Link>
+
+            {/* Secondary CTA – GitHub */}
+            <Link
+              href={profile?.git_hub || "https://github.com"}
+              className={cn(
+                "group inline-flex items-center gap-3",
+                "px-7 py-3.5 sm:px-9",
+                "rounded-full",
+                "bg-white/10 backdrop-blur-md",
+                "border border-white/25",
+                "text-white font-semibold",
+                "shadow-[0_10px_30px_rgba(0,0,0,0.35)]",
+                "transition-all duration-300 ease-out",
+                "hover:bg-white/20",
+                "hover:-translate-y-0.5"
+              )}
             >
               View Work
               <span className="text-2xl transition-transform duration-300 group-hover:scale-110">

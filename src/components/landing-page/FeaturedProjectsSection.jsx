@@ -7,6 +7,7 @@ import { useRevealChildren } from "@/hooks/useRevealChildren";
 import ProjectFocus from "../projects/ProjectFocus";
 import { AnimatePresence } from "framer-motion";
 import SectionHeading from "../SectionHeading";
+import { cn } from "@/lib/utils";
 
 const PROJECTS = [
   {
@@ -81,13 +82,13 @@ const Card = ({ project, i, onOpen, isDimmed }) => {
   return (
     <div
       key={project.slug}
-      className={`
-        group relative
-        grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12
-        items-center w-full md:justify-between md:items-stretch
-        ${i % 2 !== 0 ? "md:flex md:flex-row-reverse" : ""}
-        ${isDimmed ? "opacity-30 pointer-events-none" : "opacity-100"}
-      `}
+      className={cn(
+        "group relative",
+        "grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12",
+        "items-center w-full md:justify-between md:items-stretch",
+        i % 2 !== 0 && "md:flex md:flex-row-reverse",
+        isDimmed ? "opacity-30 pointer-events-none" : "opacity-100"
+      )}
       onClick={onOpen}
     >
       {/* IMAGE */}
@@ -95,11 +96,11 @@ const Card = ({ project, i, onOpen, isDimmed }) => {
         <img
           src={project.cover_image?.url}
           alt={project.title}
-          className="
-            w-full h-full object-cover
-            scale-105 group-hover:scale-110
-            transition-transform duration-700
-          "
+          className={cn(
+            "w-full h-full object-cover",
+            "scale-105 group-hover:scale-110",
+            "transition-transform duration-700"
+          )}
         />
 
         {/* overlay */}
@@ -108,16 +109,16 @@ const Card = ({ project, i, onOpen, isDimmed }) => {
 
       {/* CONTENT */}
       <div
-        className="
-          relative grow shrink basis-0
-          rounded-3xl
-          bg-white/5 backdrop-blur-xl
-          border border-white/10
-          p-8 md:p-10
-          shadow-[0_25px_60px_rgba(0,0,0,0.35)]
-          transition-all duration-300
-          group-hover:border-white/20
-        "
+        className={cn(
+          "relative grow shrink basis-0",
+          "rounded-3xl",
+          "bg-white/5 backdrop-blur-xl",
+          "border border-white/10",
+          "p-8 md:p-10",
+          "shadow-[0_25px_60px_rgba(0,0,0,0.35)]",
+          "transition-all duration-300",
+          "group-hover:border-white/20"
+        )}
       >
         <h3 className="text-xl md:text-2xl font-semibold text-white mb-3">
           {project.title}
@@ -132,11 +133,11 @@ const Card = ({ project, i, onOpen, isDimmed }) => {
           {(project.technologies || []).map((tech) => (
             <span
               key={tech}
-              className="
-                text-xs md:text-sm
-                px-3 py-1 rounded-full
-                bg-white/10 border border-white/10
-              "
+              className={cn(
+                "text-xs md:text-sm",
+                "px-3 py-1 rounded-full",
+                "bg-white/10 border border-white/10"
+              )}
             >
               {tech}
             </span>
@@ -145,12 +146,12 @@ const Card = ({ project, i, onOpen, isDimmed }) => {
 
         {/* CTA (visual only, actual open handled by card click) */}
         <div
-          className="
-            inline-flex items-center gap-3
-            text-purple-300 font-medium
-            group-hover:text-purple-200
-            transition-colors
-          "
+          className={cn(
+            "inline-flex items-center gap-3",
+            "text-purple-300 font-medium",
+            "group-hover:text-purple-200",
+            "transition-colors"
+          )}
         >
           View Project
           <FaArrowRight className="transition-transform group-hover:translate-x-1" />

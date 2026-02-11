@@ -1,5 +1,5 @@
-"use client";
-
+"use client"
+import { cn } from "@/lib/utils";
 import React, { useMemo, useState, useEffect } from "react";
 // 1. Import createPortal
 import { createPortal } from "react-dom";
@@ -91,13 +91,13 @@ export default function ProjectFocus({ project, onClose }) {
       {/* MODAL CONTAINER */}
       <motion.div
         layoutId={`project-${project.id}`}
-        className="
-            relative z-10 w-full max-w-5xl 
-            max-h-[85vh] md:max-h-[90vh]
-            rounded-2xl md:rounded-3xl 
-            bg-[#0e1016] border border-white/10
-            flex flex-col overflow-hidden shadow-2xl
-          "
+        className={cn(
+          "relative z-10 w-full max-w-5xl",
+          "max-h-[85vh] md:max-h-[90vh]",
+          "rounded-2xl md:rounded-3xl",
+          "bg-[#0e1016] border border-white/10",
+          "flex flex-col overflow-hidden shadow-2xl"
+        )}
       >
         {/* HEADER / COVER IMAGE AREA */}
         <div className="relative h-48 md:h-72 w-full shrink-0 group">
@@ -113,15 +113,15 @@ export default function ProjectFocus({ project, onClose }) {
           {/* CLOSE BUTTON */}
           <button
             onClick={onClose}
-            className="
-                absolute top-4 right-4 z-20
-                p-2 rounded-full
-                bg-black/60 hover:bg-black/80
-                border border-white/10
-                transition-all
-                hover:rotate-90
-                cursor-pointer
-              "
+            className={cn(
+              "absolute top-4 right-4 z-20",
+              "p-2 rounded-full",
+              "bg-black/60 hover:bg-black/80",
+              "border border-white/10",
+              "transition-all",
+              "hover:rotate-90",
+              "cursor-pointer"
+            )}
           >
             <X size={20} className="text-white" />
           </button>
@@ -179,21 +179,13 @@ export default function ProjectFocus({ project, onClose }) {
                   href={project.git_repo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="
-      flex items-center gap-2 px-5 py-2.5 rounded-xl
-      bg-white text-black font-semibold text-sm
-      hover:bg-gray-200 transition-transform active:scale-95
-    "
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-black font-semibold text-sm hover:bg-gray-200 transition-transform active:scale-95"
                 >
                   <Github size={18} /> Code
                 </a>
               ) : (
                 <div
-                  className="
-      flex items-center gap-2 px-5 py-2.5 rounded-xl
-      bg-zinc-800/50 text-zinc-400 font-semibold text-sm
-      border border-white/5 cursor-not-allowed
-    "
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-800/50 text-zinc-400 font-semibold text-sm border border-white/5 cursor-not-allowed"
                 >
                   <Lock size={18} /> Private
                 </div>
@@ -204,11 +196,7 @@ export default function ProjectFocus({ project, onClose }) {
                   href={project.live_demo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="
-                      flex items-center gap-2 px-5 py-2.5 rounded-xl
-                      bg-white/5 border border-white/10 text-white font-medium text-sm
-                      hover:bg-white/10 transition-colors
-                    "
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white font-medium text-sm hover:bg-white/10 transition-colors"
                 >
                   <ExternalLink size={18} /> Live Demo
                 </a>
@@ -270,10 +258,10 @@ export default function ProjectFocus({ project, onClose }) {
                   {project.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="
-                          px-2.5 py-1 text-xs font-medium rounded-md
-                          bg-indigo-500/10 text-indigo-200 border border-indigo-500/20
-                        "
+                      className={cn(
+                        "px-2.5 py-1 text-xs font-medium rounded-md",
+                        "bg-indigo-500/10 text-indigo-200 border border-indigo-500/20"
+                      )}
                     >
                       {tech}
                     </span>

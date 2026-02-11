@@ -1,7 +1,14 @@
 /** @type {import('next').NextConfig} */
+
+const withPWA = require("next-pwa")({
+  dest: "public",
+  register: true,
+  skipWaiting: true,
+});
+
 const nextConfig = {
-  /* config options here */
   reactCompiler: true,
+
   images: {
     remotePatterns: [
       {
@@ -10,6 +17,9 @@ const nextConfig = {
       },
     ],
   },
+
+  // 🔴 VERY IMPORTANT: disable Turbopack
+  turbopack: {},
 };
 
-export default nextConfig;
+module.exports = withPWA(nextConfig);

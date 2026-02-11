@@ -43,14 +43,10 @@ export default function MarkdownEditor({ value, onChange }) {
     insertAtCursor(`\n${prefix} `);
   }
 
-  /* ---------------------------------- */
-  /* UI */
-  /* ---------------------------------- */
-
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 px-1">
       {/* Toolbar */}
-      <div className="flex flex-wrap gap-2 items-center rounded-xl border border-black/10 dark:border-white/10 bg-white/60 dark:bg-zinc-900/60 px-3 py-2">
+      <div className="flex flex-wrap gap-1 items-center rounded-xl border border-black/10 dark:border-white/10 bg-white/60 dark:bg-zinc-900/60 px-3 py-2">
         <ToolbarButton onClick={() => insertLine("#")}>
           <Heading1 size={16} />
         </ToolbarButton>
@@ -84,8 +80,8 @@ export default function MarkdownEditor({ value, onChange }) {
       <div
         className="
     grid w-full gap-6
-    grid-cols-[minmax(400px,520px)]
-    md:grid-cols-[minmax(300px,520px)_minmax(300px,520px)]
+    grid-cols-[minmax(270px,520px)]
+    md:grid-cols-[minmax(270px,520px)_minmax(270px,520px)]
   "
       >
         {/* Editor */}

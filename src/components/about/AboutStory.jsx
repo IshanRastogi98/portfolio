@@ -1,5 +1,6 @@
 "use client";
-import React, { useRef, useState } from "react";
+import { cn } from "@/lib/utils";
+import { useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { useReveal } from "@/hooks/useReveal";
 import SectionHeading from "../SectionHeading";
@@ -26,25 +27,25 @@ const AboutStory = ({ markdown }) => {
 
         {/* Glassmorphic Container */}
         <div
-          className="
-          relative
-          p-6 md:p-10 lg:p-12
-          rounded-[30px]
-          bg-white/5 backdrop-blur-xl
-          border border-white/10
-          shadow-2xl
-          transition-all duration-500 ease-in-out
-        "
+          className={cn(
+            "relative",
+            "p-6 md:p-10 lg:p-12",
+            "rounded-[30px]",
+            "bg-white/5 backdrop-blur-xl",
+            "border border-white/10",
+            "shadow-2xl",
+            "transition-all duration-500 ease-in-out"
+          )}
         >
           {/* Content Wrapper with Clamp Logic 
             - We use max-h to clamp. 
             - 'mask-image' creates the fade-out effect at the bottom when collapsed.
           */}
           <div
-            className={`
-              relative overflow-hidden transition-all duration-700 ease-in-out
-              ${isExpanded ? "max-h-none" : "max-h-[60vh] md:max-h-[70vh]"}
-            `}
+            className={cn(
+              "relative overflow-hidden transition-all duration-700 ease-in-out",
+              isExpanded ? "max-h-none" : "max-h-[60vh] md:max-h-[70vh]"
+            )}
             style={{
               maskImage: isExpanded
                 ? "none"
@@ -55,21 +56,21 @@ const AboutStory = ({ markdown }) => {
             }}
           >
             <article
-              className="
-                prose prose-invert 
-                max-w-none 
-                prose-p:text-sm sm:prose-p:text-base md:prose-p:text-lg 
-                prose-headings:text-white 
-                prose-p:text-gray-300 prose-p:leading-relaxed
-                prose-strong:text-white prose-strong:font-semibold
-                prose-a:text-purple-400 prose-a:no-underline hover:prose-a:text-purple-300 hover:prose-a:underline
-                prose-blockquote:border-l-purple-500 prose-blockquote:bg-white/5 prose-blockquote:py-2 prose-blockquote:px-6 prose-blockquote:rounded-r-lg
-                prose-li:text-gray-300
-                prose-code:text-purple-300 prose-code:bg-purple-900/20 prose-code:px-1 prose-code:py-0.5 prose-code:rounded-md prose-code:before:content-none prose-code:after:content-none
-                prose-headings:mt-8 prose-headings:mb-4
-                prose-p:my-6
-                pb-4
-            "
+              className={cn(
+                "prose prose-invert",
+                "max-w-none",
+                "prose-p:text-sm sm:prose-p:text-base md:prose-p:text-lg",
+                "prose-headings:text-white",
+                "prose-p:text-gray-300 prose-p:leading-relaxed",
+                "prose-strong:text-white prose-strong:font-semibold",
+                "prose-a:text-purple-400 prose-a:no-underline hover:prose-a:text-purple-300 hover:prose-a:underline",
+                "prose-blockquote:border-l-purple-500 prose-blockquote:bg-white/5 prose-blockquote:py-2 prose-blockquote:px-6 prose-blockquote:rounded-r-lg",
+                "prose-li:text-gray-300",
+                "prose-code:text-purple-300 prose-code:bg-purple-900/20 prose-code:px-1 prose-code:py-0.5 prose-code:rounded-md prose-code:before:content-none prose-code:after:content-none",
+                "prose-headings:mt-8 prose-headings:mb-4",
+                "prose-p:my-6",
+                "pb-4"
+              )}
             >
               <ReactMarkdown>{markdown}</ReactMarkdown>
             </article>
@@ -79,16 +80,16 @@ const AboutStory = ({ markdown }) => {
           <div className="mt-6 flex justify-center">
             <button
               onClick={() => setIsExpanded(!isExpanded)}
-              className="
-                group flex items-center gap-2 
-                px-6 py-3 
-                rounded-full 
-                bg-white/5 hover:bg-white/10 
-                border border-white/10 hover:border-purple-500/30
-                text-sm font-medium text-gray-300 hover:text-white
-                transition-all duration-300
-                backdrop-blur-md
-              "
+              className={cn(
+                "group flex items-center gap-2",
+                "px-6 py-3",
+                "rounded-full",
+                "bg-white/5 hover:bg-white/10",
+                "border border-white/10 hover:border-purple-500/30",
+                "text-sm font-medium text-gray-300 hover:text-white",
+                "transition-all duration-300",
+                "backdrop-blur-md"
+              )}
             >
               <span>{isExpanded ? "Read Less" : "Read More"}</span>
               {isExpanded ? (
