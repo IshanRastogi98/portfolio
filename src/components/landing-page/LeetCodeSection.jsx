@@ -48,8 +48,9 @@ const useLeetCodeData = (username) => {
 
         setData(json);
       } catch (err) {
-        console.error(err);
-        setError("Could not load stats. User might not exist.");
+        if (process.env.NODE_ENV === "development")
+          console.log("[Leetcode stats fetch error]", err);
+        setError("Could not load stats. Internal Server Error.");
       } finally {
         setLoading(false);
       }

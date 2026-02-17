@@ -118,7 +118,7 @@ const AdaptiveLinkCard = ({ url, type, index }) => {
 // --- Small Pill Component (For additional links) ---
 const MiniLinkPill = ({ url, platform, index }) => {
   const ref = useRef(null);
-  useReveal(ref, { fromY: 20, delay: 0.3 + index * 0.1 });
+  useReveal(ref, { fromY: 20, delay: index * 0.1 });
   const config = SOCIAL_CONFIG.generic;
   const Icon = config.icon;
 
@@ -149,15 +149,13 @@ const MiniLinkPill = ({ url, platform, index }) => {
 
 // --- Main Section ---
 const IdentitySection = ({ links }) => {
-  const sectionRef = useRef(null);
-  useReveal(sectionRef);
+
 
   const data = links || MOCK_LINKS;
   const hasMainLinks = data.git_hub || data.linked_in || data.insta_url;
 
   return (
     <section
-      ref={sectionRef}
       className="relative w-full px-6 md:px-12 py-20 md:py-28 overflow-hidden"
     >
       {/* Background Decor */}

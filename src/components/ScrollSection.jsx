@@ -118,7 +118,7 @@ export const ScrollSection = ({
       return (
         <div
           ref={containerRef}
-          className="min-h-[80vh] w-full flex items-center justify-center overflow-x-clip"
+          className="relative min-h-[80vh] w-full flex items-center justify-center overflow-x-clip"
         >
           <div className="perspective-[1200px] w-full flex justify-center overflow-visible">
             <motion.div
@@ -137,7 +137,7 @@ export const ScrollSection = ({
       return (
         <div
           ref={containerRef}
-          className="perspective-[1200px] w-full flex justify-center overflow-visible"
+          className="relative perspective-[1200px] w-full flex justify-center overflow-visible"
         >
           <motion.div
             style={{ scale, opacity, rotateY, rotateZ, rotateX }}
@@ -154,7 +154,7 @@ export const ScrollSection = ({
       return (
         <div
           ref={containerRef}
-          className="min-h-screen w-full flex items-center justify-center overflow-x-clip"
+          className="relative min-h-screen w-full flex items-center justify-center overflow-x-clip"
         >
           <div className="perspective-[1200px] w-full px-4 flex justify-center overflow-visible">
             <motion.div

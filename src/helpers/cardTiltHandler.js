@@ -54,11 +54,11 @@ export const handleBoxParallaxTilt = (
   const percentX = (x / rect.width) * 2 - 1;
   const percentY = (y / rect.height) * 2 - 1;
 
-  // 🎯 Calm rotation
+  // Calm rotation
   const rotX = -percentY * maxAngle;
   const rotY = percentX * maxAngle;
 
-  // 🔒 Base card motion (very subtle)
+  // Base card motion (very subtle)
   card.style.transition = "transform 0.08s ease-out";
   card.style.transform = `
     perspective(1400px)
@@ -67,12 +67,12 @@ export const handleBoxParallaxTilt = (
     scale(1.015)
   `;
 
-  // 🌊 Ultra-subtle parallax
+  // subtle parallax
   const layers = card.querySelectorAll("[data-depth]");
   layers.forEach((layer) => {
     const depth = Number(layer.dataset.depth) || 0;
 
-    // 🔑 clamp parallax to human tolerance
+    // clamp parallax to human tolerance
     const moveX = percentX * depth * 0.6 * depthFactor;
     const moveY = percentY * depth * 0.6 * depthFactor;
 
@@ -90,7 +90,7 @@ export const resetParallaxTilt = (boxRef) => {
 
   const card = boxRef.current;
 
-  // 🧘 Smooth settle (no bounce)
+  // Smooth settle (no bounce)
   card.style.transition = "transform 0.25s ease-out";
   card.style.transform =
     "perspective(1400px) rotateX(0deg) rotateY(0deg) scale(1)";
