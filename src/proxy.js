@@ -29,6 +29,7 @@ export function proxy(request) {
 
       connect-src
         'self'
+        https://res.cloudinary.com
         https://*.googleapis.com
         https://*.firebaseio.com
         https://identitytoolkit.googleapis.com
