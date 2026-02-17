@@ -3,18 +3,12 @@ import crypto from "crypto";
 
 // This function can be marked `async` if using `await` inside
 export function proxy(request) {
-  const response = NextResponse.next();
   const pathname = request.nextUrl.pathname;
   const nonce = crypto.randomBytes(16).toString("base64");
-
-  // csp
-  response.headers.set(
-    "Content-Security-Policy",
-    `
+  const cspHeader = `
       default-src 'self';
 
       script-src
-        'self'
         'nonce-${nonce}'
         'strict-dynamic';
 
@@ -49,18 +43,48 @@ export function proxy(request) {
       object-src 'none';
       frame-ancestors 'none';
       upgrade-insecure-requests;
-    `
-      .replace(/\s{2,}/g, " ")
-      .trim()
-  );
+    `;
+  const contentSecurityPolicyHeaderValue = cspHeader
+    .replace(/\s{2,}/g, ' ')
+    .trim();
 
-  response.headers.set("x-nonce", nonce);
+
+  const requestHeaders = new Headers(request.headers)
+  requestHeaders.set('x-nonce', nonce)
+
+  requestHeaders.set(
+    'Content-Security-Policy',
+    contentSecurityPolicyHeaderValue
+  )
+
+  const response = NextResponse.next({
+    request: {
+      headers: requestHeaders,
+    },
+  })
+  response.headers.set(
+    'Content-Security-Policy',
+    contentSecurityPolicyHeaderValue
+  )
 
   return response;
 }
 
 export const config = {
   matcher: [
-    "/((?!api|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|og-default.webp|manifest.webmanifest).*)",
+    /*
+     * Match all request paths except for the ones starting with:
+     * - api (API routes)
+     * - _next/static (static files)
+     * - _next/image (image optimization files)
+     * - favicon.ico (favicon file)
+     */
+    {
+      source: '/((?!api|_next/static|_next/image|favicon.ico).*)',
+      missing: [
+        { type: 'header', key: 'next-router-prefetch' },
+        { type: 'header', key: 'purpose', value: 'prefetch' },
+      ],
+    },
   ],
-};
+}
