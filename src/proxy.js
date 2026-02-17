@@ -29,6 +29,11 @@ export function proxy(request) {
 
       connect-src
         'self'
+        https://*.googleapis.com
+        https://*.firebaseio.com
+        https://identitytoolkit.googleapis.com
+        https://securetoken.googleapis.com
+        https://firestore.googleapis.com
         https://api.cloudinary.com
         https://leetcode-stats-api.herokuapp.com
         https://lottie.host
