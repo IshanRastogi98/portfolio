@@ -101,6 +101,9 @@ const ProjectForm = ({ initialData, onCancel, onSaved }) => {
     }
   };
 
+
+  console.log("[gallery]", gallery);
+
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col h-full bg-[#0f1115]">
       {/* Header */}
@@ -257,40 +260,33 @@ const ProjectForm = ({ initialData, onCancel, onSaved }) => {
             <div className="lg:col-span-2">
               <div className="flex items-center justify-between mb-2">
                 <label className={labelStyle}>Project Gallery</label>
-                <button
-                  type="button"
-                  onClick={() => appendGallery("")}
-                  className="text-xs text-purple-400 hover:text-purple-300 font-bold flex items-center gap-1"
-                >
-                  <Plus className="h-3 w-3" /> Add Image
-                </button>
+                <div className="relative group aspect-square">
+                  <Controller
+                    control={control}
+                    name={`gallery`}
+                    render={({ field }) => (
+                      <ImageUploader
+                        value={field.value}
+                        onChange={(url, public_id) => field.onChange([...(field.value || []), { url, public_id }])}
+                        onRemove={(url) => field.onChange(field.filter(item => item.url !== url))}
+                        aspectRatio="1:1"
+                        className="h-full w-full"
+                        type="project_gallery"
+                        allowMultiple={true}
+                      />
+                    )}
+                  />
+                  <button type="button" onClick={() => removeGallery(index)} className="absolute top-1 right-1 p-1 bg-red-500/80 rounded-full text-white opacity-0 group-hover:opacity-100 transition-opacity z-10">
+                    <X className="h-3 w-3" />
+                  </button>
+                </div>
               </div>
 
               <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                {galleryFields.map((field, index) => (
-                  <div key={field.id} className="relative group aspect-square">
-                    <Controller
-                      control={control}
-                      name={`gallery.${index}`}
-                      render={({ field: subField }) => (
-                        <ImageUploader
-                          value={subField.value}
-                          onChange={(url, public_id) => subField.onChange({ url, public_id })}
-                          onRemove={() => removeGallery(index)}
-                          aspectRatio="1:1"
-                          className="h-full w-full"
-                          type="project_gallery"
-                        />
-                      )}
-                    />
-                    <button type="button" onClick={() => removeGallery(index)} className="absolute top-1 right-1 p-1 bg-red-500/80 rounded-full text-white opacity-0 group-hover:opacity-100 transition-opacity z-10">
-                      <X className="h-3 w-3" />
-                    </button>
-                  </div>
-                ))}
                 {galleryFields.length === 0 && (
                   <div className="col-span-full py-8 text-center border border-dashed border-white/10 rounded-xl">
                     <p className="text-zinc-600 text-sm">No gallery images</p>
+
                   </div>
                 )}
               </div>

@@ -29,6 +29,7 @@ registerPlugin(
 export default function ImageUploader({
     value,
     onChange,
+    allowMultiple,
     onRemove,
     aspectRatio = "16:9",
     resizeWidth = 800,
@@ -49,12 +50,12 @@ export default function ImageUploader({
             },
         ];
     }, [value]);
-
+    console.log("Value : ", value);
     return (
         <div className={className}>
             <FilePond
                 files={pondFiles}
-                allowMultiple={false}
+                allowMultiple={allowMultiple}
                 credits={false}
 
                 // Validation
@@ -129,6 +130,7 @@ export default function ImageUploader({
                                 if (xhr.status >= 200 && xhr.status < 300) {
                                     const res = JSON.parse(xhr.responseText);
                                     // Call parent onChange with URL and Public ID
+                                    console.log("Image uploaded:", res.secure_url, res.public_id);
                                     onChange(res.secure_url, res.public_id);
                                     load(res.secure_url);
                                 } else {
@@ -153,12 +155,16 @@ export default function ImageUploader({
                     remove: (source, load, error) => {
                         // We rely on the parent component to handle logical removal (setting value to null)
                         // But we simulate success here to clear the filepond state
-                        onRemove && onRemove();
+                        if (!allowMultiple) {
+                            onRemove && onRemove();
+                        } else {
+                            onRemove && onRemove(source);
+                        }
                         load();
                     }
                 }}
                 onremovefile={(error, file) => {
-                    if (!error && onRemove) {
+                    if (!error && onRemove && allowMultiple) {
                         onRemove();
                     }
                 }}

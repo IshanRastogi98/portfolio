@@ -29,6 +29,7 @@ export function proxy(request) {
 
       connect-src
         'self'
+        https://leetcode.com/graphql
         https://res.cloudinary.com
         https://*.googleapis.com
         https://*.firebaseio.com
@@ -43,7 +44,8 @@ export function proxy(request) {
 
 
       frame-src
-        'self';
+        'self'
+        https://ishan-portfolio-66734.firebaseapp.com;
 
       base-uri 'self';
       object-src 'none';

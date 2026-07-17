@@ -176,13 +176,15 @@ const HomeClient = ({ data }) => {
         />
       </div> */}
 
-      <ScrollSection index={1} type="erect" options={{ end: 0.33 }}>
+      <ScrollSection index={1} type="soft" containerType="full-width-cardless">
+        <FeaturedProjectsSection projects={profile?.featured_projects} />
+      </ScrollSection>
+
+      <ScrollSection index={2} type="erect" options={{ end: 0.33 }}>
         <WhatIDoSection />
       </ScrollSection>
 
-      <ScrollSection index={2} type="soft" containerType="full-width-cardless">
-        <FeaturedProjectsSection projects={profile?.featured_projects} />
-      </ScrollSection>
+
 
       {/* leetcode */}
       <ScrollSection
@@ -191,7 +193,7 @@ const HomeClient = ({ data }) => {
         containerType="full-width-cardless"
         options={{ end: 0.33 }}
       >
-        <LeetCodeSection username={username} />
+        <LeetCodeSection unprocessedData={data.additional_links} />
       </ScrollSection>
 
       {/* entry transitioned */}

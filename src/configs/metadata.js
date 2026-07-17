@@ -100,7 +100,7 @@ export const seoConfig = {
                 "Explore projects, skills, and experience of Ishan Rastogi — Full Stack Developer.",
             images: [
                 {
-                    url: `${baseUrl}/og-default.jpg`,
+                    url: `${baseUrl}/og-default.webp`,
                     width: 1200,
                     height: 630,
                     alt: "Ishan Rastogi Portfolio",
@@ -115,7 +115,7 @@ export const seoConfig = {
             title: "Ishan Rastogi | Full Stack Developer",
             description:
                 "Portfolio, projects, and technical skills of Ishan Rastogi.",
-            images: [`${baseUrl}/og-default.jpg`],
+            images: [`${baseUrl}/og-default.webp`],
         },
 
         icons: {

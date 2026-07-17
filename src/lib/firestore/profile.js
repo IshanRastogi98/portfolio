@@ -1,5 +1,7 @@
 import { doc, getDoc, collection, query, where, getDocs, orderBy } from "firebase/firestore"
 import { db, serializeFirestoreDoc } from "./firestore";
+import axios from "axios";
+
 
 export async function getAboutSpecificData() {
     const profileRef = doc(db, "portfolio", "profile")
@@ -65,10 +67,12 @@ export async function getProfile() {
 }
 
 
+
 export async function getHomeSpecificData() {
     const profileRef = doc(db, "portfolio", "profile");
     // Assuming 'timeline' is a subcollection under 'portfolio/profile'
     // and we want to order the experiences. Let's order by 'timeline.order' descending.
+
     const experienceQuery = query(
         collection(db, "portfolio", "profile", "timeline"),
         where("is_part_of_experience", "==", true),
@@ -84,7 +88,7 @@ export async function getHomeSpecificData() {
         const [profileSnap, experienceSnap, featuredProjectsSnap] = await Promise.all([
             getDoc(profileRef),
             getDocs(experienceQuery),
-            getDocs(featuredProjectsQuery),
+            getDocs(featuredProjectsQuery)
         ]);
 
         if (!profileSnap.exists()) {
