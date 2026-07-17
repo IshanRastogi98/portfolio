@@ -100,7 +100,7 @@ export const seoConfig = {
                 "Explore projects, skills, and experience of Ishan Rastogi — Full Stack Developer.",
             images: [
                 {
-                    url: `${baseUrl}/og-default.webp`,
+                    url: "https://res.cloudinary.com/dtlb0anet/image/upload/f_auto,q_auto:best,w_1200,h_630,c_fill,g_auto/v1784203510/mtuwys7q4tf93aoixe8n.webp",
                     width: 1200,
                     height: 630,
                     alt: "Ishan Rastogi Portfolio",
@@ -115,7 +115,7 @@ export const seoConfig = {
             title: "Ishan Rastogi | Full Stack Developer",
             description:
                 "Portfolio, projects, and technical skills of Ishan Rastogi.",
-            images: [`${baseUrl}/og-default.webp`],
+            images: ["https://res.cloudinary.com/dtlb0anet/image/upload/f_auto,q_auto:best,w_1200,h_630,c_fill,g_auto/v1784203510/mtuwys7q4tf93aoixe8n.webp"],
         },
 
         icons: {
@@ -146,7 +146,21 @@ export const seoConfig = {
                 "Software Engineer Portfolio",
             ],
             openGraph: {
+                type: "website",
+                siteName: "Ishan Rastogi's Portfolio",
+                locale: "en_IN",
                 url: `${baseUrl}/`,
+                title: "Ishan Rastogi | Full Stack Developer",
+                description:
+                    "Welcome to the portfolio of Ishan Rastogi. Discover projects, skills, experience, and ways to connect.",
+                images: [
+                    {
+                        url: `${baseUrl}/og-default.webp`,
+                        width: 1200,
+                        height: 630,
+                        alt: "Ishan Rastogi Portfolio",
+                    },
+                ],
             },
             alternates: {
                 canonical: `${baseUrl}/`,
