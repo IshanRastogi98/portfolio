@@ -11,7 +11,7 @@ export default async function HomePage() {
   try {
     data = await getHomeSpecificData(); // direct fetch
     if (process.env.NODE_ENV === "development")
-      console.log("[Home page data fetch]", data);
+      console.log("[Home page data fetch]", Object.keys(data).length !== 0 ? "Success" : "Failed");
     const tech_footprints = Array.from(
       new Set(data?.experience?.flatMap((e) => e.tech_stack) || [])
     ).sort();

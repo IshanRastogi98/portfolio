@@ -69,7 +69,6 @@ export function AuthProvider({ children }) {
           try {
             const idTokenResult =
               await auth.currentUser?.getIdTokenResult(true);
-            // console.log("[Auth Peovider] tokenResult", idTokenResult)
             adminFromClaim = !!(
               idTokenResult &&
               idTokenResult.claims &&
@@ -81,7 +80,6 @@ export function AuthProvider({ children }) {
               idTokenResult.claims.role === "master"
             );
 
-            // console.log("[Auth Peovider] adminFromClaim", adminFromClaim)
           } catch (e) {
             // ignore token errors
           }

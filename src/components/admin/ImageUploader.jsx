@@ -50,7 +50,6 @@ export default function ImageUploader({
             },
         ];
     }, [value]);
-    console.log("Value : ", value);
     return (
         <div className={className}>
             <FilePond
@@ -130,7 +129,6 @@ export default function ImageUploader({
                                 if (xhr.status >= 200 && xhr.status < 300) {
                                     const res = JSON.parse(xhr.responseText);
                                     // Call parent onChange with URL and Public ID
-                                    console.log("Image uploaded:", res.secure_url, res.public_id);
                                     onChange(res.secure_url, res.public_id);
                                     load(res.secure_url);
                                 } else {

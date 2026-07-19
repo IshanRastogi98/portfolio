@@ -40,6 +40,7 @@ export function proxy(request) {
         https://leetcode-stats-api.herokuapp.com
         https://lottie.host
         https://cdn.jsdelivr.net
+        https://api.emailjs.com/api/v1.0/email/send
         https://unpkg.com;
 
 

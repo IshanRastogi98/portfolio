@@ -21,7 +21,6 @@ export default function ProjectTile({ project, onOpen, isDimmed }) {
     () => getContrastColor(project.colour),
     [project.colour]
   );
-  console.log(project.colour);
   return (
     <div
       ref={cardRef}

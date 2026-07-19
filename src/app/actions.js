@@ -446,7 +446,7 @@ export async function getCloudinarySignature({ idToken, type = "default" }) {
             upload_preset,
         };
     } catch (error) {
-        if (process.env.NODE_ENV === "development") {
+        if (DEV) {
             console.error("[getCloudinarySignature]", error);
         }
 
@@ -566,5 +566,69 @@ export async function getCloudinarySignature({ idToken, type = "default" }) {
 //     }
 // }
 
+/* =========================================================
+   DELETE CLOUDINARY IMAGE
+========================================================= */
+export async function deleteCloudinaryImage({ idToken, public_id }) {
+    try {
+        if (!idToken) {
+            return { type: "error", message: "Missing authentication token" };
+        }
 
+        const decoded = await adminAuth.verifyIdToken(idToken);
+        if (!decoded.role || !["admin", "master"].includes(decoded.role)) {
+            return { type: "error", message: "Unauthorized access" };
+        }
 
+        if (!public_id) {
+            return { type: "error", message: "Missing public_id" };
+        }
+
+        const timestamp = Math.floor(Date.now() / 1000);
+
+        const paramsToSign = {
+            public_id,
+            timestamp,
+        };
+
+        const signature = crypto
+            .createHash("sha1")
+            .update(
+                Object.entries(paramsToSign)
+                    .sort()
+                    .map(([key, value]) => `${key}=${value}`)
+                    .join("&") + process.env.CLOUDINARY_API_SECRET
+            )
+            .digest("hex");
+
+        const formData = new FormData();
+        formData.append("public_id", public_id);
+        formData.append("api_key", process.env.CLOUDINARY_API_KEY);
+        formData.append("timestamp", timestamp);
+        formData.append("signature", signature);
+
+        const res = await fetch(`https://api.cloudinary.com/v1_1/${process.env.CLOUDINARY_CLOUD_NAME}/image/destroy`, {
+            method: "POST",
+            body: formData,
+        });
+
+        const data = await res.json();
+
+        if (data.result !== "ok") {
+            if (data.result === "not found") {
+                return { type: "success", message: "Image not found, considered deleted" };
+            }
+            throw new Error(data.error?.message || "Failed to delete from Cloudinary");
+        }
+
+        return { type: "success", message: "Image deleted" };
+    } catch (error) {
+        if (DEV) {
+            console.error("[deleteCloudinaryImage]", error);
+        }
+        return {
+            type: "error",
+            message: error.message || "Failed to delete image",
+        };
+    }
+}

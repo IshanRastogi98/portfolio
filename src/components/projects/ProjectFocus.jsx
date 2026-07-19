@@ -104,7 +104,7 @@ export default function ProjectFocus({ project, onClose }) {
           <img
             src={project.cover_image?.url}
             alt={project.title || "Project Cover Image"}
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            className="h-full w-full object-cover"
           />
 
           {/* Gradient Overlay */}
@@ -337,9 +337,9 @@ export default function ProjectFocus({ project, onClose }) {
                         className="group relative aspect-video rounded-xl overflow-hidden border border-white/10 bg-white/5"
                       >
                         <img
-                          src={img}
+                          src={img.url}
                           alt={`Gallery Image`}
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                          className="object-contain h-full w-full transition-transform duration-500 group-hover:scale-110"
                           loading="lazy"
                         />
                       </div>

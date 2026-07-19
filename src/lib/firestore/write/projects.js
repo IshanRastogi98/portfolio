@@ -28,7 +28,6 @@ export async function addProject(rawData) {
         created_at: serverTimestamp(),
         updated_at: serverTimestamp(),
     };
-    // console.log(data)
     const ref = collection(db, "portfolio", "profile", "projects")
 
     const docRef = await addDoc(ref, {

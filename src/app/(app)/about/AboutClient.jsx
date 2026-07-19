@@ -11,7 +11,6 @@ import JourneySection from "@/components/landing-page/JourneySection";
 
 
 const AboutClient = ({ data: profile }) => {
-  console.log(profile);
 
   return (
     <div className="relative min-h-screen bg-[#0b0f15] text-white overflow-clip">

@@ -53,10 +53,13 @@ export default function ProjectCard({ project, onEdit, onDelete }) {
           </div>
 
           {/* Quick Actions Overlay (Visible on Hover or Touch) */}
-          <div hidden={isTouch} className="absolute z-20 inset-0 bg-black/60 opacity-0 group-hover:opacity-100 focus-within:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4 backdrop-blur-[2px] touch-none"
-            style={{
-              pointerEvents: canUseTilt() ? "auto" : "none",
-            }}
+          <div
+            className={cn(
+              "absolute inset-0 z-20 flex items-center justify-center gap-4 backdrop-blur-[2px] transition-opacity touch-none",
+              isTouch
+                ? "opacity-100 pointer-events-auto bg-black/20"
+                : "opacity-0 pointer-events-none group-hover:opacity-100 bg-black/60 group-hover:pointer-events-auto focus-within:opacity-100 focus-within:pointer-events-auto"
+            )}
           >
             <button
               onClick={(e) => { e.stopPropagation(); onEdit(project); }}

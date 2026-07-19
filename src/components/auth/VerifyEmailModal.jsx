@@ -18,7 +18,6 @@ export function VerifyEmailModal({ open, onClose }) {
       onClose();
       return;
     }
-    console.log("User state [verification modal]", user);
     if (user.emailVerified) {
       toast.error("Email already verified. Login");
       router.push("/admin/dashboard");

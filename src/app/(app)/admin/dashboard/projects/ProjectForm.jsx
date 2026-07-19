@@ -13,9 +13,16 @@ import DashboardCard from "@/components/admin/DashboardCard";
 import ImageUploader from "@/components/admin/ImageUploader";
 import { motion, AnimatePresence } from "framer-motion";
 import { deleteField, serverTimestamp } from "firebase/firestore";
+import { deleteCloudinaryImage } from "@/app/actions";
+import { useAuth } from "@/contexts/AuthProvider";
+import { usePointerType } from "@/hooks/usePointerType";
 
 const ProjectForm = ({ initialData, onCancel, onSaved }) => {
   const [isLoading, setIsLoading] = useState(false);
+  const [imagesToDelete, setImagesToDelete] = useState([]);
+  const [uploaderKey, setUploaderKey] = useState(0); // For resetting uploader after success
+  const { getToken } = useAuth();
+  const { isTouch } = usePointerType();
 
   // Styling constants
   const inputStyle = "w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-gray-200 outline-none focus:border-purple-500/50 focus:ring-1 focus:ring-purple-500/20 transition-all placeholder:text-zinc-600";
@@ -62,6 +69,16 @@ const ProjectForm = ({ initialData, onCancel, onSaved }) => {
   const featured = useWatch({ control, name: "featured" });
   const gallery = useWatch({ control, name: "gallery" }); // Watch gallery for debugging/conditional rendering
 
+  /* ================= Handlers ================= */
+  const handleDeleteGalleryImage = (index, item) => {
+    // Remove from RHF state
+    removeGallery(index);
+    // If it was already uploaded, queue it for Cloudinary deletion
+    if (item.public_id) {
+      setImagesToDelete((prev) => [...prev, item]);
+    }
+  };
+
   /* ================= Submit ================= */
   const onSubmit = async (data) => {
     setIsLoading(true);
@@ -72,22 +89,49 @@ const ProjectForm = ({ initialData, onCancel, onSaved }) => {
         updated_at: serverTimestamp(),
         created_at: initialData?.created_at ?? serverTimestamp(),
         // sanitize gallery (remove empty strings)
-        gallery: data.gallery.filter(data => data.url && data.public_id && data.url.trim() !== "" && data.public_id.trim() !== ""),
+        gallery: data.gallery.filter(item => item && item.url && item.public_id && item.url.trim() !== "" && item.public_id.trim() !== ""),
         technologies: data.technologies.filter(t => t && t.trim() !== ""),
         tags: data.tags.filter(t => t && t.trim() !== ""),
       };
+
+      // Handle Cloudinary Deletions
+      if (imagesToDelete.length > 0) {
+        const idToken = await getToken();
+        const deletionPromises = imagesToDelete.map(async (img) => {
+          const res = await deleteCloudinaryImage({ idToken, public_id: img.public_id });
+          if (res.type !== "success") throw new Error(res.message);
+          return img;
+        });
+
+        const results = await Promise.allSettled(deletionPromises);
+
+        let failedDeletions = 0;
+        results.forEach((result, idx) => {
+          if (result.status === "rejected") {
+            // Deletion failed, keep it in the DB to prevent orphaned files
+            failedDeletions++;
+            payload.gallery.push(imagesToDelete[idx]);
+          }
+        });
+
+        if (failedDeletions > 0) {
+          toast.warning(`Failed to delete ${failedDeletions} image(s) from storage. They were kept in the project gallery.`);
+        }
+      }
+
       const optionalFields = ['live_demo', 'gallery', 'color', 'tags'];
-      if (!data.featured) {
+      if (!payload.featured) {
         delete payload.featured_order;
       }
       optionalFields.forEach(field => {
-        if (data[field] || data[field].length === 0) {
-          payload[field] = data[field];
+        if (payload[field] && (Array.isArray(payload[field]) ? payload[field].length >= 0 : true)) {
+          // keep it
         } else {
           delete payload[field];
         }
       });
-      console.log(payload)
+
+
       const res = await updateProject(payload);
       onSaved({ ...payload, id: initialData?.id ?? res });
       toast.success("Project saved successfully");
@@ -101,8 +145,6 @@ const ProjectForm = ({ initialData, onCancel, onSaved }) => {
     }
   };
 
-
-  console.log("[gallery]", gallery);
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col h-full bg-[#0f1115]">
@@ -199,6 +241,7 @@ const ProjectForm = ({ initialData, onCancel, onSaved }) => {
                   <div className="flex gap-2">
                     <input type="color" {...register("color")} className="h-10 w-10 rounded-lg border border-white/10 p-1 bg-black/20 cursor-pointer" />
                   </div>
+                  {errors.color && <p className={errorStyle}>{errors.color.message}</p>}
                 </div>
 
                 <div className="pt-4 border-t border-white/5">
@@ -256,39 +299,51 @@ const ProjectForm = ({ initialData, onCancel, onSaved }) => {
               {errors.cover_image && <p className={errorStyle}><AlertCircle className="h-3 w-3" />{errors.cover_image.message}</p>}
             </div>
 
-            {/* Gallery */}
+            {/* Gallery Section */}
             <div className="lg:col-span-2">
-              <div className="flex items-center justify-between mb-2">
+              <div className="flex justify-between items-center mb-2">
                 <label className={labelStyle}>Project Gallery</label>
-                <div className="relative group aspect-square">
-                  <Controller
-                    control={control}
-                    name={`gallery`}
-                    render={({ field }) => (
-                      <ImageUploader
-                        value={field.value}
-                        onChange={(url, public_id) => field.onChange([...(field.value || []), { url, public_id }])}
-                        onRemove={(url) => field.onChange(field.filter(item => item.url !== url))}
-                        aspectRatio="1:1"
-                        className="h-full w-full"
-                        type="project_gallery"
-                        allowMultiple={true}
-                      />
-                    )}
-                  />
-                  <button type="button" onClick={() => removeGallery(index)} className="absolute top-1 right-1 p-1 bg-red-500/80 rounded-full text-white opacity-0 group-hover:opacity-100 transition-opacity z-10">
-                    <X className="h-3 w-3" />
-                  </button>
-                </div>
               </div>
 
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                {galleryFields.length === 0 && (
-                  <div className="col-span-full py-8 text-center border border-dashed border-white/10 rounded-xl">
-                    <p className="text-zinc-600 text-sm">No gallery images</p>
+              {/* Display existing/newly added gallery images */}
+              {galleryFields.length > 0 ? (
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-4">
+                  {galleryFields.map((field, index) => (
+                    <div key={field.id} className="relative group aspect-square rounded-xl overflow-hidden border border-white/10 bg-black/40">
+                      <img src={field.url} alt="Gallery item" className="w-full h-full object-cover" />
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteGalleryImage(index, field)}
+                        className={cn(
+                          "absolute top-2 right-2 p-1.5 bg-red-500/80 hover:bg-red-500 rounded-full text-white transition-opacity z-10 shadow-lg backdrop-blur-md",
+                          isTouch ? "opacity-100" : "hidden group-hover:block"
+                        )}
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="col-span-full py-8 mb-4 text-center border border-dashed border-white/10 rounded-xl">
+                  <p className="text-zinc-600 text-sm">No gallery images</p>
+                </div>
+              )}
 
-                  </div>
-                )}
+              {/* Upload New Image (Upload and Forget) */}
+              <div className="mt-4 pt-4 border-t border-white/10">
+                <label className={labelStyle}>Add to Gallery</label>
+                <ImageUploader
+                  key={`gallery-uploader-${uploaderKey}`}
+                  value={null}
+                  onChange={(url, public_id) => {
+                    appendGallery({ url, public_id });
+                    setUploaderKey(prev => prev + 1); // Reset uploader state
+                  }}
+                  aspectRatio="1:1"
+                  className="w-full"
+                  type="project_gallery"
+                />
               </div>
             </div>
           </div>
@@ -319,7 +374,6 @@ const ProjectForm = ({ initialData, onCancel, onSaved }) => {
                   <Plus className="h-3 w-3" /> Add
                 </button>
               </div>
-              {/* Explicitly showing generic technology errors if specific index errors aren't caught */}
               {errors.technologies && typeof errors.technologies.message === 'string' && (
                 <p className={errorStyle}>{errors.technologies.message}</p>
               )}
