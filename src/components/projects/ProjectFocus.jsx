@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import React, { useMemo, useState, useEffect } from "react";
 // 1. Import createPortal
 import { createPortal } from "react-dom";
+import ReactMarkdown from "react-markdown";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   X,
@@ -209,18 +210,19 @@ export default function ProjectFocus({ project, onClose }) {
             <div className="md:col-span-2 space-y-6">
               <div className="prose prose-invert max-w-none">
                 <motion.div>
-                  <p className="text-gray-300 text-base md:text-lg leading-7 whitespace-pre-wrap">
+                  {/* <p className="text-gray-300 text-base md:text-lg leading-7 whitespace-pre-wrap"> */}
+                  <ReactMarkdown>
                     {isExpanded || !isLongDescription
                       ? project.description
                       : `${project.description.slice(0, DESCRIPTION_LIMIT)}...`}
-                  </p>
+                  </ReactMarkdown>
+                  {/* </p> */}
                 </motion.div>
 
                 {isLongDescription && (
                   <button
                     onClick={() => setIsExpanded(!isExpanded)}
-                    className="mt-2 flex items-center gap-1 text-sm font-medium hover:underline focus:outline-none"
-                    style={{ color: accent }}
+                    className="mt-2 flex text-[#BA99DA] items-center gap-1 text-sm font-medium hover:underline focus:outline-none"
                   >
                     {isExpanded ? (
                       <>
@@ -334,12 +336,12 @@ export default function ProjectFocus({ project, onClose }) {
                     {currentGalleryImages.map((img, i) => (
                       <div
                         key={`${galleryPage}-${i}`}
-                        className="group relative aspect-video rounded-xl overflow-hidden border border-white/10 bg-white/5"
+                        className="group relative rounded-xl overflow-hidden border border-white/10 bg-white/5"
                       >
                         <img
                           src={img.url}
                           alt={`Gallery Image`}
-                          className="object-contain h-full w-full transition-transform duration-500 group-hover:scale-110"
+                          className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-101"
                           loading="lazy"
                         />
                       </div>
